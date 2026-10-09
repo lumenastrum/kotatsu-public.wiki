@@ -25,6 +25,8 @@ You bring a model (Claude, ChatGPT, an API key, or something running on your own
 
 **Already use SillyTavern?** Read [Coming from SillyTavern](Coming-from-SillyTavern). Your characters, chats, personas, presets and lorebooks carry over.
 
+**Want more than two at the table?** [Scenes](Scenes) puts several characters in one chat.
+
 **Want it to look different?** See [Themes](Themes).
 
 **Writing a theme or an extension?** Themes are data, with no code. Start with [Themes](Themes) and the [theme authoring guide](https://github.com/lumenastrum/kotatsu-public/blob/main/docs/theme-authoring-guide.md). For extensions, read the [extension contract](https://github.com/lumenastrum/kotatsu-public/blob/main/CONTRACT.md).
@@ -39,6 +41,7 @@ Pages in this wiki:
 
 - [Installing Kotatsu](Installing-Kotatsu): the Windows installer, starting, stopping and updating, and running from source.
 - [Coming from SillyTavern](Coming-from-SillyTavern): bring your data across and see what is different.
+- [Scenes](Scenes): several characters in one chat, who speaks when, and the narrator.
 - [Themes](Themes): pick, install, share and make a theme.
 - [Glossary](Glossary): short definitions of the words you will meet.
 - [Contributing](Contributing): report a bug or send a change.

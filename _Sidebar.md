@@ -6,6 +6,9 @@
 - [Installing Kotatsu](Installing-Kotatsu)
 - [Coming from SillyTavern](Coming-from-SillyTavern)
 
+**Using Kotatsu**
+- [Scenes](Scenes)
+
 **Looks**
 - [Themes](Themes)
 
