@@ -1,8 +1,58 @@
-# Kotatsu wiki
+<!-- sources (kotatsu-public @ 9b77b67, "Kotatsu v0.4.0"):
+README.md:5-7 (tagline, "SillyTavern for writing", same characters/presets/extensions/data folder), README.md:9 (trailer link),
+README.md:28-34 (what Kotatsu is, three promises), README.md:40 (what it isn't), README.md:54 (tour), README.md:36 and 145-163 (phone),
+README.md:56-59 (ways to connect), README.md:165-176 (Windows install), README.md:180 (macOS/Linux from source),
+README.md:233-235 (AGPL-3.0), .github/screenshots/welcome.webp, .github/screenshots/library.webp (images, served from raw.githubusercontent.com),
+gh api repos/lumenastrum/kotatsu-public: issues enabled, license AGPL-3.0, latest release v0.4.0
+-->
 
-Kotatsu is a desktop-first fork of SillyTavern with a built-in Claude subscription bridge. The [README](https://github.com/lumenastrum/kotatsu-public#readme) covers installing; this wiki covers using it.
+# Kotatsu
 
-More pages are on the way. Until then:
+*The warm table you don't want to leave.*
 
-- [Releases](https://github.com/lumenastrum/kotatsu-public/releases): download and changelogs
-- [Issues](https://github.com/lumenastrum/kotatsu-public/issues): bugs and feature requests
+Kotatsu is [SillyTavern](https://github.com/SillyTavern/SillyTavern) for writing. It has the same characters, presets, extensions and data folder, behind a calm, fast interface, with a guide who sets it up alongside you.
+
+You bring a model (Claude, ChatGPT, an API key, or something running on your own computer). Kotatsu gives you the page: characters to write with, a persona to write as, and presets that shape how the model writes back.
+
+![Mikan-chan's welcome tour: four steps from connecting a model to meeting your first character](https://raw.githubusercontent.com/lumenastrum/kotatsu-public/main/.github/screenshots/welcome.webp)
+
+## Start here
+
+**New to all of this?**
+1. [Install Kotatsu](Installing-Kotatsu).
+2. Follow the welcome tour. The README section [Warm from the first minute](https://github.com/lumenastrum/kotatsu-public#warm-from-the-first-minute) says what each step is for.
+3. If you are not sure what a card, persona, preset or lorebook is, the [Glossary](Glossary) has four short answers.
+
+**Already use SillyTavern?** Read [Coming from SillyTavern](Coming-from-SillyTavern). Your characters, chats, personas, presets and lorebooks carry over.
+
+**Want it to look different?** See [Themes](Themes).
+
+**Writing a theme or an extension?** Themes are data, with no code. Start with [Themes](Themes) and the [theme authoring guide](https://github.com/lumenastrum/kotatsu-public/blob/main/docs/theme-authoring-guide.md). For extensions, read the [extension contract](https://github.com/lumenastrum/kotatsu-public/blob/main/CONTRACT.md).
+
+**Want to help?** See [Contributing](Contributing).
+
+## What you will find here
+
+This wiki covers what Kotatsu adds or changes, and what you need to get running. For everything SillyTavern already does, we link to the [SillyTavern documentation](https://docs.sillytavern.app) instead of copying it.
+
+Pages in this wiki:
+
+- [Installing Kotatsu](Installing-Kotatsu): the Windows installer, starting, stopping and updating, and running from source.
+- [Coming from SillyTavern](Coming-from-SillyTavern): bring your data across and see what is different.
+- [Themes](Themes): pick, install, share and make a theme.
+- [Glossary](Glossary): short definitions of the words you will meet.
+- [Contributing](Contributing): report a bug or send a change.
+
+The [README](https://github.com/lumenastrum/kotatsu-public#readme) covers the rest of Kotatsu for now, including the connection options, the phone, bundled presets and the engineering notes.
+
+![The cast library: character posters under the heading "Who are we meeting tonight?"](https://raw.githubusercontent.com/lumenastrum/kotatsu-public/main/.github/screenshots/library.webp)
+
+## What Kotatsu is not
+
+Kotatsu is not a game engine. It has no dice, no inventory screens and no visual-novel stage. Those are good things, and other front-ends do them well. Kotatsu spends every pixel and millisecond on the page you are writing and the preset shaping it.
+
+## Where to get help
+
+- Something is broken, or a page here is wrong: [open an issue](https://github.com/lumenastrum/kotatsu-public/issues).
+- What changed in each version: [Releases](https://github.com/lumenastrum/kotatsu-public/releases).
+- A 60-second look before you install: the [trailer](https://youtu.be/9l3QbwZjmks).
