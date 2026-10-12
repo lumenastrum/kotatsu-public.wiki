@@ -27,6 +27,8 @@ You bring a model (Claude, ChatGPT, an API key, or something running on your own
 
 **Want more than two at the table?** [Scenes](Scenes) puts several characters in one chat.
 
+**Want pictures in the story?** [Pictures](Pictures) draws a moment from the chat on your own ComfyUI, or with an OpenAI or Gemini key.
+
 **Want it to look different?** See [Themes](Themes).
 
 **Writing a theme or an extension?** Themes are data, with no code. Start with [Themes](Themes) and the [theme authoring guide](https://github.com/lumenastrum/kotatsu-public/blob/main/docs/theme-authoring-guide.md). For extensions, read the [extension contract](https://github.com/lumenastrum/kotatsu-public/blob/main/CONTRACT.md).
@@ -42,6 +44,7 @@ Pages in this wiki:
 - [Installing Kotatsu](Installing-Kotatsu): the Windows installer, starting, stopping and updating, and running from source.
 - [Coming from SillyTavern](Coming-from-SillyTavern): bring your data across and see what is different.
 - [Scenes](Scenes): several characters in one chat, who speaks when, and the narrator.
+- [Pictures](Pictures): drawing in the chat, your own ComfyUI, and drawing with an OpenAI or Gemini key.
 - [Themes](Themes): pick, install, share and make a theme.
 - [Glossary](Glossary): short definitions of the words you will meet.
 - [Contributing](Contributing): report a bug or send a change.
