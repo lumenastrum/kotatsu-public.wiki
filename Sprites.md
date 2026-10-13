@@ -1,0 +1,253 @@
+<!-- sources (kotatsu-public @ e64cc1c, "Kotatsu v0.7.0"):
+public/kotatsu/theme/wardrobe.js:45 (message look "Sprites (visual novel)"), public/kotatsu/settings/registry-data.js:467-479 (Settings → Appearance, group "Wardrobe & Shell", setting "Messages"),
+public/kotatsu/sprites/k-sprite-stage.js:32-35 (the look draws only in Kotatsu's own layout), :82 (the narrator is never on the stage), :205-209 (only characters with a set), :311-325 (the bench, labelled "Bench"), :172-200 and :228 (phone spotlight),
+public/kotatsu/sprites/stage-model.js:9-17 (Stage, Duet, Wings, home wings, seats move only when a reply has finished), :23 (no stage below a minimum wing width), :57-69 (bust vs full body, cropFor: a full body is shown knees up), :137-138 (stageMode), :142-158 (FRAMING_PINS, pickFraming: bust in Stage and Duet, full body in the Wings, else the set the card has),
+public/kotatsu/shell/rail-collapse.js:239-251 (in the Sprite look the side panels start closed and an open one floats over the stage),
+public/kotatsu/sprites/expressions.js:1-14 (local classifier, finished messages only, only characters with a sprite set, first use downloads its model), public/kotatsu/sprites/expression-model.js:1-11 and :42-64 (28 labels, LABEL_PARENT stand-ins),
+default/config.yaml:302-306 (extensions.models.autoDownload, classification model),
+public/kotatsu/sprites/sprite-sets.js:1-9 and :28-35 (stock folder characters/<name>, expression overrides), :88-100 (bust subfolder), :146-190 (upload, delete, pack through stock's routes),
+public/kotatsu/studio/k-card-studio.js:86-98 (Sprites tab), :729-737 (edit mode only: "Once the card is created, its sprites can be added here."),
+public/kotatsu/sprites/k-sprite-studio.js:31 (Auto, Bust, Full body), :36 (main nine), :44-75 (pixel checks and their words), :292 (Full body: … · Bust: …), :310 (lead), :312-331 (Generate…, Add images…, Import a pack (.zip), Touch-up…, Touch-up bust…, Show the main nine / Show all 28), :357 (Shows …), :365-368 (Upload, Replace, Delete), :378-381 (Height on stage, Vertical position, Face position, Face zoom), :398-403 (Framing on stage and its hint), :413 (Reset),
+public/kotatsu/sprites/framing.js:1-19, :25, :34 (framing saved on the card, travels with it),
+public/kotatsu/sprites/k-sprite-generate.js:680 (empty look line), :685-690 (Generate sprites, Close (the run keeps going)), :720-723 (Cancel, Discard, Discard this run?), :726-749 (Draw masters, Draw 2 more, Use my own…, Use this master, Use this face box, Paint the expressions, Touch-up full body…, Touch-up bust…, New set, Save onto the card, Save again, Start over), :762-769 (ComfyUI not answering: Set up ComfyUI, Check again; keys cannot draw a sprite set), :772-806 (Engine, Who they are and what they wear, Leave out, LoRAs, Masters to draw, What this engine needs), :817-818 (masters lead), :853 (face box lead), :866-918 (Mask: Features, Flush; Tool: Brush, Eraser, Mark; Size; Clear marks; Reset masks; Expressions with mild / strong and features / flush), :940-942 (review lead), :975-976 (New seed, Try mild / Try strong), :983-986 (ended runs, files stay in the character's images folder), :17-18 and :210-226 (closing never stops a run, reopening reconnects),
+public/kotatsu/sprites/generate-model.js:29-33 (engines and their hints), :36-42 (GATE_WORDS), :45-52 (steps), :89-93 (clean badge), :100-110 (needs words: found, missing: needed, not installed (optional), could not check),
+public/kotatsu/sprites/pixels/gates.js:10-19 and :63-78 (the master gate),
+src/endpoints/kotatsu/pictures/sprite-graphs.js:51-110 (ENGINES: Anima base, Anima turbo and Kroma; turbo and Kroma take no negative), :113 (embarrassment uses the flush mask), :174-196 (spriteNeeds; the face model listed once the node is there), :204-206 (hasFaceDetector: the node and its model), :246-261 (face detector UltralyticsDetectorProvider with bbox/face_yolov8m.pt),
+src/endpoints/kotatsu/pictures/sprite-runs.js:1-17 (stages and run folder), :60 (default expressions), :383-434 (start: needs checked first, ComfyUI not answering), :418 (run folder under the character's images folder), :425 (detector used when the node and its model are present; a failing detector falls back to the Face step), :447-477 (own master upload), :544-566 (save: full body in the folder, bust in bust/, raw drawings in .kotatsu/raw, replaces the same label),
+src/endpoints/kotatsu/sprites/index.js:1-23 (Touch-up: PNG only, the original kept once in .kotatsu/touchup-original),
+public/kotatsu/sprites/k-sprite-touchup.js:1-16, :549-590 (keys), :616-721 (Touch-up labels: Save, Save all, Save all and close, Discard, Keep editing, Wand, Lasso, Smart brush, Restore, Erase, Pan, Apply to matching sprites, Brush, Tolerance, Background, backdrops, Suspects, Alpha, Compare to raw, Fit, 100%, Undo, Redo, Keep figure, Revert, Sync body to matching sprites, the no-raw line, Not editable here (not PNG)),
+public/kotatsu/sprites/pixels/touchup.js:25-55 and :76-139 (wand, and a shadow on the background), :301 (suspects), public/kotatsu/sprites/touchup-set.js:231-275 (sync body, keep figure),
+licence: https://huggingface.co/circlestone-labs/Anima (CircleStone Labs Non-Commercial License, read 2026-10-12).
+Turbo master pass rate (3 of 7): from a live run on the v0.7.0 release candidate.
+-->
+
+# Sprites
+
+Sprites put your characters on a stage beside the story, the way a visual novel does. Each character has one picture per feeling, and the stage shows the face that fits the latest message. You can bring your own set, or draw a whole set on your own ComfyUI from one drawing.
+
+## What a sprite set is
+
+A sprite set is a folder of transparent pictures, one per expression: `neutral.png`, `joy.png`, `anger.png` and so on. The names are the 28 feelings SillyTavern's expression classifier knows.
+
+The folder is SillyTavern's own sprite folder, in your data folder under `characters`, named after the character: `characters\<name>\`. A set made in Kotatsu works in stock SillyTavern, and a set made for SillyTavern works here.
+
+A character can have two sets of the same drawing: a full body in `characters\<name>\`, and a bust in `characters\<name>\bust\`. [Generate a set](#generate-a-set) makes both. A set you bring yourself can be either framing.
+
+A set does not need all 28. When a feeling has no picture, the stage uses the closest one there is: anger stands in for annoyance, joy for amusement, and neutral for anything else. With no neutral either, the card's art shows.
+
+## On the stage
+
+### Turning on the Sprite look
+
+1. Open Settings, then **Appearance**.
+2. In the **Wardrobe & Shell** group, set **Messages** to **Sprites (visual novel)**.
+
+The chat column floats over a stage, and every character with a sprite set stands beside it. The side panels start closed in this look. One you open floats over the stage instead of pushing the chat aside. Your usual panel layout is not changed: choose another look and the panels come back as they were.
+
+Some themes pin a message look. While one does, you cannot choose Sprites (see [Themes](Themes#change-how-messages-look)).
+
+### One-on-one chats and scenes
+
+- **A one-on-one chat** puts the character on one side of the column.
+- **A scene with two characters** puts one on each side.
+- **A scene with three or more** fills both sides. Characters alternate sides in seating order, and nobody crosses the column. Each side has a front seat and a back seat. The rest wait on the **Bench**, as small faces in the top corner of their side.
+
+The character who is speaking stands in front on their side, lit and slightly raised. The others dim. When someone on the bench speaks, they take a seat once their reply has finished, and whoever on that side spoke least recently goes to the bench. Seats never move while a reply is being written.
+
+See [Scenes](Scenes) for setting up a scene and choosing who speaks.
+
+### Faces that follow the story
+
+When a character's reply has finished, Kotatsu reads it and picks a feeling for it. It does this with SillyTavern's local classifier, on your computer, with no request to your chat model. The feeling is saved on the message, so each swipe keeps its own.
+
+- Every message in the Sprite look shows that message's face beside it, so the history stays readable while the stage shows the latest one.
+- Only characters with a sprite set are read. Without sprites, nothing is classified.
+- The first time it is needed, the classifier downloads its model. Offline and without the model, messages stay unlabelled and the card's art shows.
+- A set that grows later improves old messages too, without reading them again.
+
+Your own messages, narration and pictures light nobody.
+
+### Bust or full body
+
+A full-body sprite is shown from the knees up, so everyone shares one floor line. A bust is shown whole. Kotatsu tells them apart by the picture itself: a figure that runs off the bottom of its canvas is a bust.
+
+When a card has both sets, the stage picks one per character: the bust in a one-on-one chat or a two-character scene, the full body when three or more fill the sides. To always show one, set **Framing on stage** in the [Sprites tab](#the-sprites-tab) to **Bust** or **Full body**. **Auto** lets the stage choose.
+
+### On a phone
+
+When there is no room for a figure beside the column, the stage steps aside. On a phone, the speaker shows in a small card at the top of the chat, and in a scene the **On stage** strip shows the cast.
+
+## The Sprites tab
+
+Each card has a **Sprites** tab in Card Studio. Choose **Edit card** in the library, then **Sprites**. The tab works on a card that already exists: a card you are still creating says "Once the card is created, its sprites can be added here."
+
+The tab shows:
+
+- A line with what the card has: **Full body** and **Bust**, each with a count or "none".
+- One slot per expression. The main nine show by default; **Show all 28** shows every feeling, and **Show the main nine** goes back. An empty slot says what the stage shows instead, such as "Shows joy".
+- **Generate…**, **Add images…**, **Import a pack (.zip)** and **Touch-up…** (plus **Touch-up bust…** when the card has a bust set).
+- **Framing**, with a live preview.
+
+### Bringing your own set
+
+- **Upload** on an empty slot, or **Replace** on a filled one, takes one PNG, WebP or GIF for that feeling. **Delete** removes it.
+- **Add images…** takes several files at once. A file named after a feeling goes to that slot: `joy.png` goes to joy. A file with any other name is skipped and listed, never guessed.
+- **Import a pack (.zip)** takes a ZIP of `<feeling>.png` files, SillyTavern's own pack format. A picture for a feeling the set already has replaces it.
+
+These go into the full-body folder, `characters\<name>\`. A bust set is made by [Generate a set](#generate-a-set).
+
+### Pixel checks
+
+Kotatsu checks every sprite it shows in the tab and writes what it finds under the slot:
+
+- **No transparent background: the stage will show a box.**
+- **Touches the top edge: hair or head may be cut.**
+- **Touches a side edge.**
+- **Small**, followed by its size: **may look soft on the stage**.
+
+A warning does not stop anything. It tells you where to look. [Touch-up](#touch-up) fixes leftover background.
+
+### Framing
+
+Characters drawn by different hands rarely stand at the same size. **Framing** sets this character's place on the stage:
+
+- **Height on stage**: their size against the rest of the cast.
+- **Vertical position**: up or down on the stage.
+- **Face position**: where the face sits in the sprite, for the face chips beside messages and on the bench.
+- **Face zoom**: how close the face chips crop.
+- **Framing on stage**: **Auto**, **Bust** or **Full body**, for a card with both sets.
+
+The preview beside the knobs shows the figure the way the stage draws it, and a face chip. Changes save on their own. **Reset** puts the four knobs back and keeps **Framing on stage**. The framing is saved in the card file, so it travels when you share the card.
+
+## Generate a set
+
+Generate draws a whole set from one drawing: a neutral face and five feelings, each in both framings, cut out on a transparent background. Every picture is the same drawing with a new face painted in, so the outfit, hair and pose never drift between expressions.
+
+Choose **Generate…** in the Sprites tab. The **Generate sprites** sheet opens over Card Studio and walks through **Start**, **Masters**, **Masks**, **Expressions** and **Review**, with a **Face** step between Masters and Masks when it is needed.
+
+### What you need
+
+- **ComfyUI, on your own computer.** Set it up first under Settings → Pictures (see [Local ComfyUI](Pictures#local-comfyui)). An OpenAI or Gemini key draws pictures, but not a sprite set. If ComfyUI is not answering when you open Generate, the Start step says so and offers **Set up ComfyUI** (which closes Card Studio and opens Settings on Pictures) and **Check again**.
+- **The engine's files.** When you choose **Draw masters**, Kotatsu checks your ComfyUI first. If something is missing, Generate lists **What this engine needs**, file by file, each marked **found**, **missing: needed** or **not installed (optional)**. Use that list: it names the exact files for the engine you picked. The Anima engines need, among others, a recent ComfyUI with the `AnimaLLLiteApply` node and an inpainting model in ComfyUI's `models\model_patches` folder.
+- **A face detector, if you like.** With the Impact Pack's `UltralyticsDetectorProvider` node and its `face_yolov8m.pt` model, Kotatsu finds the face on its own. Without one, Generate adds a **Face** step where you drag a box around the face. Either way works.
+- **A look for the card.** Generate starts from the card's Pictures look (see [LoRAs](Pictures#loras) for the **Look** group). A card with no look says "Type who they are first".
+
+### The engines
+
+| Engine | What it is for |
+|---|---|
+| **Anima base** | The default. The most expressive faces, and the eyes stay crisp through every repaint. |
+| **Anima turbo** | The fast lane, with fewer steps per drawing, and it runs on smaller GPUs too. Its background colour wanders more from seed to seed, so draw more masters. Checked against v0.7.0: in one test run, 3 of 7 turbo masters passed the background check. |
+| **Kroma** | A softer, pastel alternative from the KREA 2 family. Write colours into the tags, such as `red fox ears`. |
+
+The Anima models are released by CircleStone Labs for **non-commercial use** under their own licence. Read the terms on the [Anima model page](https://huggingface.co/circlestone-labs/Anima) before you use them.
+
+### Start
+
+1. Pick an **Engine**.
+2. Check **Who they are and what they wear**. It starts from the card's **Always include** tags. Write the character and their outfit as tags; the framing and background words are added for you. Changes here are for this set only; the card keeps its look.
+3. **Leave out** starts from the card's **Never include**. Anima turbo and Kroma ignore it.
+4. The card's **LoRAs** show as chips. Their trigger words go into every drawing. To change them, edit the card's look.
+5. Set **Masters to draw**, then choose **Draw masters**.
+
+### Masters
+
+A master is a full-body drawing on a lime background. Each one is cut out and checked, and shows a badge:
+
+- **clean**: the cut came out clean.
+- A warning in words: **white background, not the key colour**, **background colour too dull**, **background not flat**, **figure runs off the top or a side**, or **stray marks or text**.
+
+A warning is not an error. It names what to look at. Draw more with **Draw 2 more**, or pick a master with a warning anyway if it looks right to you.
+
+Click the master you want and choose **Use this master**. To start from your own drawing instead, choose **Use my own…** and pick a PNG.
+
+Kotatsu then cuts a bust from the master and redraws it at a larger size.
+
+### Face
+
+This step only appears when your ComfyUI has no face detector, or the detector could not find the face. Drag a box on the master from the top of the head, bangs and crown included, to a little below the chin. Then choose **Use this face box**. The masks in the next step are placed from it.
+
+### Masks
+
+The bust shows with a coloured mask over the face. Anything painted is redrawn for each expression; the rest of the picture stays exactly as it is.
+
+- **Mask**: **Features** covers the eyes, brows and mouth, for most feelings. **Flush** adds the cheeks, for blushes and embarrassment.
+- **Tool**: **Brush** paints more of the mask, **Eraser** takes it away, and **Size** sets the brush. **Reset masks** goes back to the proposed ones.
+- **Mark**: click a mole, scar or tattoo to keep it pixel-exact on every expression. Click it again to remove it. **Clear marks** removes them all.
+- **Expressions**: joy, anger, surprise, embarrassment and sadness, each with a tick, a **mild** or **strong** choice, and its mask. Untick one to leave it out.
+
+Choose **Paint the expressions**.
+
+### Expressions and review
+
+The neutral face is painted first, then each feeling in turn, and each one appears as it finishes. **Cancel** stops the run.
+
+When all are done, **Review** shows both framings of every expression side by side, cut out on the stage colour. For any feeling except neutral:
+
+- **New seed** paints it again.
+- **Try mild** or **Try strong** paints it again at the other strength.
+
+### Save
+
+Choose **Save onto the card**. The full body goes into `characters\<name>\` and the bust into `characters\<name>\bust\`. A sprite with the same name is replaced. The stage switches to the new set without a reload.
+
+After saving, **Touch-up full body…** and **Touch-up bust…** open [Touch-up](#touch-up) on either set, **Save again** saves after a reroll, and **New set** starts over.
+
+### Closing and coming back
+
+- Closing the sheet never stops a run. Open **Generate…** on the same card again and it reconnects to where the run is.
+- **Discard**, then **Discard this run?**, drops a run you no longer want. The run's working files stay in the character's pictures folder.
+- If Kotatsu restarts in the middle of a step, the run says it stopped. Choose **Start over** to draw a new set.
+
+## Touch-up
+
+Touch-up fixes what the background cut missed, by hand, across a whole set. Open it with **Touch-up…** (or **Touch-up bust…**) in the Sprites tab, or from Review after saving.
+
+The sprites of the set are listed on the left. Touch-up edits PNG files; other images are listed as "Not editable here (not PNG)".
+
+### Tools
+
+| Tool | Key | What it does |
+|---|---|---|
+| **Wand** | W | Click a leftover chunk of background. It clears that pocket only and softens the edge. **Shift**-click takes every visible background-coloured pixel. It also takes a shadow the model painted on the background under the feet, even in a colour of its own: click the shadow, and it goes with its edge. A patch inside the art, or one larger than a floor shadow, is left alone; erase those with **Shift** and the lasso. |
+| **Lasso** | L | Draw around an area. Only background-coloured pixels inside go; the art stays. With **Alt** it restores inside; with **Shift** it erases everything inside. |
+| **Smart brush** | B | Paint over an area. Only background-coloured pixels under it go. |
+| **Restore** | R | Paints the original drawing back. |
+| **Erase** | E | Clears anything you paint. |
+| **Pan** | H | Moves the view. Space-drag pans with any tool. |
+
+**Brush** sets the brush size (also **[** and **]**). **Tolerance** sets how close to the background colour a pixel must be to count. **Background** shows the colour Kotatsu takes as background.
+
+### Seeing what is left
+
+- The backdrop buttons show the sprite on a checkerboard, navy, black, white, magenta or a colour you pick.
+- **Suspects** (S) marks pixels still showing whose original colour is the background colour. It points; you judge. On a white background it also marks eye whites and shine.
+- **Alpha** (M) shows the transparency alone.
+- **Compare to raw** (hold C) shows the original drawing.
+- **Fit** (F) and **100%** (1) set the zoom. The mouse wheel zooms too, and **Up** and **Down** change sprite.
+
+### Apply to matching and Sync body
+
+A generated set is one drawing with different faces, so a fix on one sprite usually belongs on all of them.
+
+- **Apply to matching sprites** (A) is on by default. Each edit also lands on every other sprite whose drawing is identical where you edited. A sprite in a different pose is skipped and named.
+- **Sync body to matching sprites** copies this sprite's edges onto the others wherever their drawings are the same picture. Each face keeps its own. Use it when hair seems to shimmer as the face changes on stage.
+- **Undo** (Ctrl Z) and **Redo** (Ctrl Y) reach every sprite an edit landed on.
+
+**Keep figure** (K) drops loose specks and keeps the figure. **Revert** goes back to the sprite as it was loaded; **Undo** brings your edits back.
+
+### Saving
+
+**Save** (Ctrl S) saves the sprite you are on, and **Save all** (Ctrl Shift S) saves every edited one. The first time a sprite is saved, its original is kept once in a `.kotatsu\touchup-original` folder inside the set's folder. If you close with unsaved edits, Touch-up asks: **Save all and close**, **Discard**, or **Keep editing**.
+
+### Sets you brought yourself
+
+A generated set keeps each sprite's original drawing beside it, and most tools compare against that drawing. An uploaded set or pack has no original, so only **Erase**, **Lasso** (which erases), **Undo** and **Save** work on it. Touch-up says so when you open such a set.
+
+## Good to know
+
+- The Sprite look is part of Kotatsu's own layout. It does not show under the classic layout.
+- The stage shows only characters that have a sprite set. In a scene, a character without one stays off the stage, and their messages keep the card's art.
+- The narrator never takes a place on the stage.
+- Sprite sets live in SillyTavern's own sprite folders, so other SillyTavern tools that read sprites see the full-body set as usual. The bust set sits in a subfolder beside it.
+- A generated set's working files stay in the character's pictures folder, under `.kotatsu\sprite-runs`.

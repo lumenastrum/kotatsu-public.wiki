@@ -1,5 +1,10 @@
-<!-- sources (kotatsu private kotatsu @ release v0.6.0, branch release/v0.6.0; public paths identical in the mirror):
+<!-- sources (kotatsu-public @ e64cc1c, "Kotatsu v0.7.0"):
 public/kotatsu/pictures/k-picture-sheet.js (sheet labels: Draw a picture, Edit and draw again, This moment, Me, The place, Free, Prompt, Write it again, Negative prompt, Draw with, Your own workflows, Pipeline, Preset, Recipe, LoRAs, Add a LoRA…, Show all, Hide other models, Size, Seed, Random, Pinned, Use the card's art as reference, Forget this reference, Drawn with, Shape, Draw),
+k-picture-sheet.js:10-16 and :738-769 (two steps: Set up, Write and draw; Write scene, then Draw; the set-up note), :218-268 (what the sheet opens on; a prefilled prompt opens on step 2), :280-308 and :693-706 (opens on the last model used with its pipeline and preset, an own workflow remembered too; Edit prompt's prefill wins), :545-551 and :813-824 (a subject change offers Write it for … / Keep, never writes), :782-811 (the negative box sits with the prompt on step 2), :353-361 (ComfyUI isn't answering: Set it up, Draw with your … key), :896-921 and :1072-1083 (No … pipeline installed, Open Settings, the blocker line),
+public/kotatsu/pictures/picture-model.js:963-997 (openingPick), :1013-1043 (openingStep, stepOnSubject),
+public/kotatsu/pictures/picture-actions.js:283-286 (preview frames asked for only when the tile shows them), :296-299 (no_family words), :491-530 (quick draw follows the sheet's model rule),
+public/kotatsu/pictures/k-pictures-settings.js:366-392 (install guide for Windows, macOS and Linux), :671-682 (In the chat: Show the model's live preview while drawing),
+public/kotatsu/sprites/k-sprite-generate.js:762-769 (sprite sets need ComfyUI; a key cannot draw one),
 public/kotatsu/pictures/k-picture-pending.js and k-mikan-painter.js (pending tile: status lines, Cancel, Retry, Dismiss, Set up ComfyUI, Draw with your Gemini / OpenAI key; Mikan-chan palette and painting),
 public/kotatsu/pictures/k-picture-menu.js (Picture options, Again, Same seed, bigger, Edit prompt, Use as reference, Delete this picture),
 public/kotatsu/pictures/picture-actions.js (delete confirm, Also delete the file, Edit and draw again, picture sender, picture finished after you left its chat),
@@ -10,12 +15,14 @@ public/kotatsu/pictures/writer.js, templates.js, look.js, contract.js (the promp
 public/kotatsu/studio/k-card-studio.js and studio/manifest.js (Card data tab, Look group: Always include, Never include, Written as, Reference, Use card art, LoRAs),
 public/kotatsu/library/k-library.js (Edit card),
 public/kotatsu/whats-new/releases.js (the 0.6.0 cards that link here),
-src/endpoints/kotatsu/pictures/families.js, openai.js, gemini.js, store.js, index.js (model families and presets, download sources, key lanes, where files are saved), checked against the source tree only, not live on v0.6.0
+src/endpoints/kotatsu/pictures/families.js, openai.js, gemini.js, store.js, index.js (model families and presets, download sources, key lanes, where files are saved), checked against the source tree only, not live on v0.7.0
 -->
 
 # Pictures
 
 Pictures draws images inside a chat. The writer drafts a prompt from the scene, you change what you like, and the picture lands as a message. It draws on your own ComfyUI, or on your own OpenAI or Google AI Studio key if you have no GPU.
+
+For characters standing beside the story, with a face for each feeling, see [Sprites](Sprites).
 
 ## Drawing in the chat
 
@@ -32,20 +39,32 @@ You can open the Picture sheet four ways:
 
 ### The sheet
 
-1. Pick what to draw. **This moment** draws the message you came from, or the last one. The second chip carries the character's name and draws them on their own. **Me** draws your persona. **The place** draws the surroundings with nobody in them. **Free** is a prompt you write yourself.
-2. Read the **Prompt**. The writer drafts it with your connected chat model, in the style the chosen model reads (tags or plain description). Edit it freely. Your edits are kept when you switch purpose. Choose **Write it again** to redraft.
-3. If you switch to a model that reads the other style, the sheet offers **Rewrite as tags** or **Rewrite as description**, or **Keep** to leave the prompt as it is.
-4. Open **Negative prompt** to see or change what the picture should avoid. A preset that ignores negatives says so and hides the box.
-5. Choose a **Size**. On ComfyUI you can also set the **Seed** to **Random** or **Pinned**; a pinned seed shows its number, and the dice button rolls a new one.
-6. Choose **Draw**. The sheet closes and the picture starts.
+The sheet works in two steps, shown under its title: **Set up**, then **Write and draw**. Nothing is written until you ask.
 
-If the writer cannot draft (no model connected, or the character has no description to draw from), the sheet says why and you can type the prompt yourself. Portraits (the character and **Me**) are drafted from the card or persona description alone, never from the chat.
+**Step 1, Set up**
+
+1. Pick what to draw. **This moment** draws the message you came from, or the last one. The second chip carries the character's name and draws them on their own. **Me** draws your persona. **The place** draws the surroundings with nobody in them. **Free** is a prompt you write yourself.
+2. Pick how to draw it: the model, pipeline and preset (see [Picking a model in the sheet](#picking-a-model-in-the-sheet)), any **LoRAs**, the **Size**, and on ComfyUI the **Seed**: **Random** or **Pinned**. A pinned seed shows its number, and the dice button rolls a new one.
+3. Choose **Write scene**. The writer drafts the prompt once, with your connected chat model, in the style the chosen pipeline reads (tags or plain description).
+
+**Step 2, Write and draw**
+
+1. Read the **Prompt** and edit it freely. Choose **Write it again** to redraft.
+2. Open **Negative prompt** to see or change what the picture should avoid. A preset that ignores negatives says so and hides the box.
+3. The model, size and seed are still on the sheet if you want to change them.
+4. Choose **Draw**. The sheet closes and the picture starts.
+
+If you pick another subject after the prompt is written, the sheet does not rewrite it on its own. It says what the prompt was written for and offers **Write it for** the new subject, or **Keep**. With an empty prompt box, a new subject goes back to **Set up**. If you switch to a model that reads the other style, the sheet offers **Rewrite as tags** or **Rewrite as description**, or **Keep**.
+
+**Free**, **Edit prompt**, and a sheet with no chat model to write with open straight on step 2, where the prompt box is yours.
+
+If the writer cannot draft (no model connected, a sign-in that was refused, or a character with no description to draw from), the sheet says why and you can type the prompt yourself. Portraits (the character and **Me**) are drafted from the card or persona description alone, never from the chat.
 
 ### While it draws
 
 A tile appears at the end of the chat with a ring, a line such as "Drawing this moment", and a status: "Sending to the picture server…", "In the queue, 2 ahead", then "Step 12 of 30". Mikan-chan paints at her easel while you wait. She follows the step count, and when the picture arrives she paints the rest of the canvas before the tile leaves. On a lane that reports no step count she keeps to her palette until then.
 
-To see the model's own preview frames instead, switch on **Show the model's live preview while drawing** in Settings → Pictures, under **In the chat**. If a theme hides the mascot, the tile shows the preview too.
+To see the model's own preview frames instead, switch on **Show the model's live preview while drawing** in Settings → Pictures, under **In the chat**. If a theme hides the mascot, the tile shows the preview too. Kotatsu asks ComfyUI for those frames only when the tile will show them, so a stock ComfyUI sends them without any change on your side.
 
 Choose **Cancel** to stop. If something goes wrong the tile keeps the message and offers **Retry** and **Dismiss**. If ComfyUI is not answering it also offers **Set up ComfyUI**, and **Draw with your Gemini key** (or **OpenAI**) when you have stored such a key. That last button switches the lane for good, the same as the switch in Settings.
 
@@ -90,7 +109,7 @@ ComfyUI draws on your own computer, and the prompt stays on your machines. Pictu
 
 Until everything is ready, Settings shows **Setting up local pictures** with three steps that tick themselves:
 
-1. **Install ComfyUI and start it**: links to ComfyUI Desktop and its install guide. Then press **Check**.
+1. **Install ComfyUI and start it**: links to ComfyUI Desktop and its install guide for Windows, macOS and Linux. Then press **Check**.
 2. **Get a model family's files**: lists the files each family still needs, the ComfyUI folder each goes in, and a **Download** link. Put the files in place and choose **Check again**.
 3. **Set up your models below**: confirm what Kotatsu suggests.
 
@@ -102,7 +121,13 @@ The families are Anima, KREA 2, and SDXL / Illustrious / Pony. Each family has p
 
 ### Picking a model in the sheet
 
-Once a model is set up, the sheet shows **Draw with**, grouped by family, then **Pipeline** (**Plain**, or **Bigger (hires)** where there is one) and **Preset**. The sheet remembers your last pick for each server. With no model set up, it shows a **Recipe** menu instead.
+Once a model is set up, the sheet shows **Draw with**, grouped by family, then **Pipeline** (**Plain**, or **Bigger (hires)** where there is one) and **Preset**. With no model set up, it shows a **Recipe** menu instead.
+
+The sheet opens on the last model you drew with on this server, with its pipeline and preset. If you last drew with one of **Your own workflows**, it opens on that. **Edit prompt** is the exception: it opens on the picture's own model and pipeline. `/imagine quiet=true` follows the same rule.
+
+A model only draws with a pipeline made for its own family. If your install has none for that family, the sheet says so in place of the menu, for example "No KREA 2 pipeline installed". **Write scene** and **Draw** stay off, and **Open Settings** takes you to Settings → Pictures. Pick another model, or add a recipe for that family.
+
+If ComfyUI is not answering when the sheet opens, the sheet says so with **Set it up**, and **Draw with your Gemini key** (or **OpenAI**) when you have stored such a key.
 
 ### Recipes
 
@@ -140,6 +165,7 @@ What each lane can and cannot do:
 - A reference picture is always on offer.
 - **Again** repeats the same request. There is no **Same seed, bigger**.
 - Gemini marks every picture with Google's SynthID watermark.
+- A key draws pictures, but not a [sprite set](Sprites#generate-a-set). Sprite sets need ComfyUI.
 
 The prompt, which may quote the chat, and any reference picture are sent to OpenAI or Google. Each picture is billed to your key at the provider's rates. Settings shows the provider's own listed price for your choice, with the date it was read and a link to their pricing page.
 
@@ -149,6 +175,7 @@ The prompt, which may quote the chat, and any reference picture are sent to Open
 - A picture is an ordinary chat message, so chats still open in stock SillyTavern and the pictures show in the gallery.
 - Portraits are kept out of the chat model's context. Other pictures are not: their caption line is how the chat model knows what was drawn.
 - In a [scene](Scenes), a picture comes from the narrator when one is seated.
+- Your ComfyUI also draws whole [sprite sets](Sprites#generate-a-set) for a card, in Card Studio's **Sprites** tab. A card's **Look** is where that starts too.
 - Pictures are part of Kotatsu's own layout. Under the classic layout, `/imagine` says so.
 - The old Image Generation extension is gone. Its ComfyUI address carries over once, and a card with no look yet gets its old character prompt as one.
 - The writer uses your connected chat model, so each draft is a small extra request on that model.

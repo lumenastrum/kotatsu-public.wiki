@@ -3,7 +3,7 @@ README.md:122-125 (themes are data, Blue Hour and Sparkle, message styles, readi
 public/themes/{blue-hour,sparkle,natsumikan,midnight-kissaten}/theme.json (the four packs on disk; ground colors: blue-hour dark indigo, sparkle #150e1b, natsumikan #fbf3e3 cream, midnight-kissaten #120c09),
 docs/theme-authoring-guide.md:3-12 (a pack is a folder with theme.json, no code), :63-83 (theme:new, --name, --from, built-in ids), :87-99 (the four files theme:new writes), :145-163 (theme:check, pick under Settings -> Appearance -> Theme -> Theme pack, F5 loop), :189-192 (variants lock the reader's message look), :496-538 (theme:check words PASS/INFO/WARN/FAIL), :542-556 (share = zip, install = unzip into data/default-user/theme-packs, safe because data only, Import button is for old ST themes), :559-575 (Kissaten Showcase is an example, not in the list),
 docs/theme-authoring-guide.md:727-750 (when something goes wrong),
-public/kotatsu/theme/wardrobe.js:31-61 (message looks: Card, Flat, Bubble, Script, Split bubbles, Portrait, Portrait column, Broadcast; nameplate Inline/Above; metadata Always/On hover/On click),
+public/kotatsu/theme/wardrobe.js:31-61 (message looks: Card, Flat, Bubble, Script, Split bubbles, Portrait, Portrait column, Broadcast; nameplate Inline/Above; metadata Always/On hover/On click), :45 at kotatsu-public @ e64cc1c "Kotatsu v0.7.0" (the Sprites (visual novel) look),
 public/kotatsu/settings/registry-data.js:352-353 (Settings -> Appearance -> "Theme pack"), :461,479,495 (group "Wardrobe & Shell", "Messages" label at :459),
 default/content/themes/Blue Hour (Native).json and default/content/settings.json (fresh install starts on "Blue Hour (Native)"),
 package.json:137-139 (theme:check, theme:new, theme:knobs scripts exist)
@@ -42,6 +42,7 @@ Themes set colors and surfaces. How a message is laid out is a separate choice, 
 - Portrait
 - Portrait column
 - Broadcast
+- Sprites (visual novel): your characters stand on a stage beside the chat. See [Sprites](Sprites#on-the-stage).
 
 The same group has a **Nameplate** setting (inline or above the message) and a **Metadata** setting (always, on hover or on click).
 

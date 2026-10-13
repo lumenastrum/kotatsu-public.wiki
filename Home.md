@@ -3,7 +3,8 @@ README.md:5-7 (tagline, "SillyTavern for writing", same characters/presets/exten
 README.md:28-34 (what Kotatsu is, three promises), README.md:40 (what it isn't), README.md:54 (tour), README.md:36 and 145-163 (phone),
 README.md:56-59 (ways to connect), README.md:165-176 (Windows install), README.md:180 (macOS/Linux from source),
 README.md:233-235 (AGPL-3.0), .github/screenshots/welcome.webp, .github/screenshots/library.webp (images, served from raw.githubusercontent.com),
-gh api repos/lumenastrum/kotatsu-public: issues enabled, license AGPL-3.0, latest release v0.4.0
+gh api repos/lumenastrum/kotatsu-public: issues enabled, license AGPL-3.0, latest release v0.4.0,
+kotatsu-public @ e64cc1c, "Kotatsu v0.7.0": public/kotatsu/theme/wardrobe.js:45 (the "Sprites (visual novel)" look, so "no visual-novel stage" no longer holds), public/kotatsu/sprites/k-sprite-studio.js:312-327 (Generate…, uploads, packs, Touch-up)
 -->
 
 # Kotatsu
@@ -29,6 +30,8 @@ You bring a model (Claude, ChatGPT, an API key, or something running on your own
 
 **Want pictures in the story?** [Pictures](Pictures) draws a moment from the chat on your own ComfyUI, or with an OpenAI or Gemini key.
 
+**Want your characters on a stage?** [Sprites](Sprites) stands them beside the story, with a face for each feeling. Bring your own set, or draw one on your ComfyUI.
+
 **Want it to look different?** See [Themes](Themes).
 
 **Writing a theme or an extension?** Themes are data, with no code. Start with [Themes](Themes) and the [theme authoring guide](https://github.com/lumenastrum/kotatsu-public/blob/main/docs/theme-authoring-guide.md). For extensions, read the [extension contract](https://github.com/lumenastrum/kotatsu-public/blob/main/CONTRACT.md).
@@ -45,6 +48,7 @@ Pages in this wiki:
 - [Coming from SillyTavern](Coming-from-SillyTavern): bring your data across and see what is different.
 - [Scenes](Scenes): several characters in one chat, who speaks when, and the narrator.
 - [Pictures](Pictures): drawing in the chat, your own ComfyUI, and drawing with an OpenAI or Gemini key.
+- [Sprites](Sprites): the Sprite look, bringing or generating a sprite set, and Touch-up.
 - [Themes](Themes): pick, install, share and make a theme.
 - [Glossary](Glossary): short definitions of the words you will meet.
 - [Contributing](Contributing): report a bug or send a change.
@@ -55,7 +59,7 @@ The [README](https://github.com/lumenastrum/kotatsu-public#readme) covers the re
 
 ## What Kotatsu is not
 
-Kotatsu is not a game engine. It has no dice, no inventory screens and no visual-novel stage. Those are good things, and other front-ends do them well. Kotatsu spends every pixel and millisecond on the page you are writing and the preset shaping it.
+Kotatsu is not a game engine. It has no dice and no inventory screens. Those are good things, and other front-ends do them well. Kotatsu spends every pixel and millisecond on the page you are writing and the preset shaping it. Even the [Sprite look](Sprites), which stands your characters beside the story, keeps the page at the centre.
 
 ## Where to get help
 

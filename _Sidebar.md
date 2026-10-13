@@ -9,6 +9,7 @@
 **Using Kotatsu**
 - [Scenes](Scenes)
 - [Pictures](Pictures)
+- [Sprites](Sprites)
 
 **Looks**
 - [Themes](Themes)
