@@ -1,6 +1,6 @@
 <!-- sources (kotatsu-public @ 9b77b67, "Kotatsu v0.4.0"):
 README.md:122-125 (themes are data, Blue Hour and Sparkle, message styles, reading size), README.md:78 (Blue Hour default, Sparkle one click away), README.md:140 (pink italics in Sparkle),
-public/themes/{blue-hour,sparkle,natsumikan,midnight-kissaten}/theme.json (the four packs on disk; ground colors: blue-hour dark indigo, sparkle #150e1b, natsumikan #fbf3e3 cream, midnight-kissaten #120c09),
+public/themes/{blue-hour,sparkle,natsumikan,midnight-kissaten}/theme.json (the four packs on disk; ground colors: blue-hour #11131a blue-grey with accent #9aa4d2 lavender and rose #e2ae9f, at kotatsu-public @ 3f5bddf "Kotatsu v0.7.1", sparkle #150e1b, natsumikan #fbf3e3 cream, midnight-kissaten #120c09),
 docs/theme-authoring-guide.md:3-12 (a pack is a folder with theme.json, no code), :63-83 (theme:new, --name, --from, built-in ids), :87-99 (the four files theme:new writes), :145-163 (theme:check, pick under Settings -> Appearance -> Theme -> Theme pack, F5 loop), :189-192 (variants lock the reader's message look), :496-538 (theme:check words PASS/INFO/WARN/FAIL), :542-556 (share = zip, install = unzip into data/default-user/theme-packs, safe because data only, Import button is for old ST themes), :559-575 (Kissaten Showcase is an example, not in the list),
 docs/theme-authoring-guide.md:727-750 (when something goes wrong),
 public/kotatsu/theme/wardrobe.js:31-61 (message looks: Card, Flat, Bubble, Script, Split bubbles, Portrait, Portrait column, Broadcast; nameplate Inline/Above; metadata Always/On hover/On click), :45 at kotatsu-public @ e64cc1c "Kotatsu v0.7.0" (the Sprites (visual novel) look),
@@ -21,7 +21,7 @@ Four packs come with Kotatsu:
 
 | Pack | What it looks like |
 |---|---|
-| **Blue Hour** | The default. A dark indigo room with soft rose and lavender accents. |
+| **Blue Hour** | The default. A quiet blue-grey room with a lavender accent and warm rose. |
 | **Sparkle** | Dark plum, re-tinted all the way through, including Kotatsu's own marks. Italics turn pink. |
 | **Natsumikan** | Light. A warm cream page with indigo text. |
 | **Midnight Kissaten** | Dark coffee-shop brown, with warm cream text. |
