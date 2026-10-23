@@ -67,6 +67,20 @@ The update pill and `Update.bat` only work on an install that came from the rele
 
 Your `data` folder is not part of the release, so updates leave it alone.
 
+## Android
+
+Kotatsu runs on Android 9 or newer (64-bit phones) as an app. The whole of Kotatsu runs on the phone: the server, your characters and your chats.
+
+1. On the phone, download [`Kotatsu-Android.apk`](https://github.com/lumenastrum/kotatsu-public/releases/latest/download/Kotatsu-Android.apk) from the latest release.
+2. Open it. Android asks whether your browser may install apps; allow it for this install.
+3. Open **Kotatsu**. The first start unpacks Kotatsu onto the phone, which takes a moment, with Mikan-chan keeping you company. Android may ask whether Kotatsu can send notifications: the notification keeps Kotatsu running while you switch apps.
+
+**What connects on a phone.** An API key (DeepSeek, Kimi, GLM, OpenRouter and the rest), or a model running on another machine on your network. Claude Code and ChatGPT plans run through programs that need a computer, so they don't work in the Android app; to use them from your phone, pair your phone with Kotatsu on your computer instead ([On your phone](https://github.com/lumenastrum/kotatsu-public#on-your-phone) in the README).
+
+**Updating.** Download the new `Kotatsu-Android.apk` from the latest release and open it. It installs over the one you have, and your characters and chats stay.
+
+**Where your data lives.** Inside the app's own storage on the phone. Uninstalling the app deletes it, so export what you want to keep first.
+
 ## macOS and Linux
 
 There is no installer for macOS or Linux yet. Readers have it working on both: macOS against a local OpenAI-compatible server, and Linux out of the box.
