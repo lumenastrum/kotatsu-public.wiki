@@ -1,3 +1,4 @@
+<!-- v0.8 draft: links to the new Card-Studio and Release-Notes pages; sources for those are in the pages themselves (private tree @ 6af318f73, re-check against kotatsu-public at v0.8.0). -->
 <!-- sources (kotatsu-public @ 9b77b67, "Kotatsu v0.4.0"):
 README.md:5-7 (tagline, "SillyTavern for writing", same characters/presets/extensions/data folder), README.md:9 (trailer link),
 README.md:28-34 (what Kotatsu is, three promises), README.md:40 (what it isn't), README.md:54 (tour), README.md:36 and 145-163 (phone),
@@ -30,7 +31,9 @@ You bring a model (Claude, ChatGPT, an API key, or something running on your own
 
 **Want pictures in the story?** [Pictures](Pictures) draws a moment from the chat on your own ComfyUI, or with an OpenAI or Gemini key.
 
-**Want your characters on a stage?** [Sprites](Sprites) stands them beside the story, with a face for each feeling. Bring your own set, or draw one on your ComfyUI.
+**Want your characters on a stage?** [Sprites](Sprites) stands them beside the story, with a face for each feeling, and turns a phone into a visual novel. Bring your own set, or draw one on your ComfyUI.
+
+**Writing a character?** [Card Studio](Card-Studio) is a character page in chapters, with a Simple and an Advanced view.
 
 **Want it to look different?** See [Themes](Themes).
 
@@ -48,10 +51,12 @@ Pages in this wiki:
 - [Coming from SillyTavern](Coming-from-SillyTavern): bring your data across and see what is different.
 - [Scenes](Scenes): several characters in one chat, who speaks when, and the narrator.
 - [Pictures](Pictures): drawing in the chat, your own ComfyUI, and drawing with an OpenAI or Gemini key.
-- [Sprites](Sprites): the Sprite look, bringing or generating a sprite set, and Touch-up.
+- [Sprites](Sprites): the Sprite look on the desktop and on a phone, a background, bringing or generating a sprite set, and Touch-up.
+- [Card Studio](Card-Studio): writing a character, chapter by chapter.
 - [Themes](Themes): pick, install, share and make a theme.
 - [Glossary](Glossary): short definitions of the words you will meet.
-- [Contributing](Contributing): report a bug or send a change.
+- [Release Notes](Release-Notes): what changed in each version.
+- [Contributing](Contributing): send feedback, report a bug or send a change.
 
 The [README](https://github.com/lumenastrum/kotatsu-public#readme) covers the rest of Kotatsu for now, including the connection options, the phone, bundled presets and the engineering notes.
 
@@ -64,5 +69,6 @@ Kotatsu is not a game engine. It has no dice and no inventory screens. Those are
 ## Where to get help
 
 - Something is broken, or a page here is wrong: [open an issue](https://github.com/lumenastrum/kotatsu-public/issues).
-- What changed in each version: [Releases](https://github.com/lumenastrum/kotatsu-public/releases).
+- What changed in each version: [Release Notes](Release-Notes), or [Releases](https://github.com/lumenastrum/kotatsu-public/releases) on GitHub.
+- A thought, an idea or a problem: **Settings**, then **System**, then **Send feedback**. See [Contributing](Contributing#from-inside-kotatsu).
 - A 60-second look before you install: the [trailer](https://youtu.be/9l3QbwZjmks).

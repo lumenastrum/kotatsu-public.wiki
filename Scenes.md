@@ -1,3 +1,5 @@
+<!-- v0.8 change (private tree @ 6af318f73; re-check against kotatsu-public at v0.8.0): public/kotatsu/shell/components/k-chat-header.js:336-352 (the Scene chip, labelled "Scene"; its peek and "Edit the scene"), public/kotatsu/groups/k-scene-banner.js:211-214 (banner, "Edit the scene").
+The banner now scrolls with the story instead of staying pinned (private commit 48f6ddc07); the wiki never said it was pinned. -->
 <!-- sources (kotatsu private kotatsu @ release v0.5.0; public paths identical in the mirror):
 public/kotatsu/groups/k-scene-studio.js (studio labels: Who's in the room?, Seating order, Name the scene, Who speaks after you, What each character reads, Set the scene · optional, Seat a narrator, Start the scene, Save changes, Delete scene),
 public/kotatsu/groups/scene-model.js (turn styles and their hints; card modes),
@@ -21,7 +23,7 @@ On disk a scene is an ordinary SillyTavern group chat, so your scenes still open
 3. Under **Name the scene**, give it a name. The cover is a collage of the cast unless you pick a picture.
 4. Under **Who speaks after you**, choose how the scene picks the next speaker (see [Choosing who speaks](#choosing-who-speaks)).
 5. Under **What each character reads**, keep **Their own card** for sharper voices, or choose **The whole cast** to give every character every card.
-6. Optionally, write a line or two under **Set the scene**: where they are and what is going on. It shows at the top of the chat as the scene banner, and its pencil edits it in place.
+6. Optionally, write a line or two under **Set the scene**: where they are and what is going on. It shows at the top of the chat as the scene banner, and its pencil edits it in place. The banner is the first thing in the chat and scrolls away with the story. The **Scene** chip in the chat header shows the scene's text again from anywhere in the chat, with an **Edit the scene** button.
 7. Choose **Start the scene**. Each character's greeting arrives in seating order.
 
 To change a scene later, choose **Edit scene** on its card in the library, or the **+** at the end of the stage. The same studio opens, with **Save changes** and **Delete scene**.

@@ -1,3 +1,4 @@
+<!-- v0.8 addition (private tree @ 6af318f73; re-check against kotatsu-public at v0.8.0): public/kotatsu/feedback/k-feedback.js:137-180 (Send feedback, kinds, Title optional, Include diagnostics on by default, Copy report, Open on GitHub, free GitHub account lede), feedback/report.js:20-50 (A problem / An idea / Something else; long-link fallback copies diagnostics to the clipboard), feedback/diagnostics.js (what is collected), settings/registry-data.js:2653-2666 and settings/k-settings-modal.js:1328 (Settings → System → Help → Send feedback). The diagnostics list follows docs/feedback-v0.md §2, which this page does not cite as a label source. -->
 <!-- sources (kotatsu-public @ 9b77b67, "Kotatsu v0.4.0"):
 README.md:229 (development happens in a private repository; the public repository carries releases, one commit per version), README.md:213-227 (the shell is Kotatsu's own code, the provider registry stays close to upstream, data is sacred, themes carry no code),
 CONTRACT.md:9-10 (the frozen extension surface and its totals), CONTRACT.md:678-727 (section 7, how the contract is enforced),
@@ -12,6 +13,16 @@ gh api repos/lumenastrum/kotatsu-public: issues enabled, license AGPL-3.0
 Pull requests and issues are both welcome.
 
 ## Report a bug or ask for something
+
+### From inside Kotatsu
+
+Open **Settings**, then **System**, and under **Help** choose **Send feedback**. A sheet opens. Choose **A problem**, **An idea** or **Something else**, add an optional title and write what you want to say.
+
+**Include diagnostics** is on by default, and the text is shown in the sheet so you can read it and edit it. It holds your Kotatsu version, your browser and window size, your layout, theme and message look, what kind of connection answers (a provider's name and model, but for a custom endpoint only its kind, not its address), and the last few page errors. It never holds your chats, character or persona names, or keys. Switch it off to leave it out.
+
+Then choose **Open on GitHub**. A new issue opens in your browser with everything filled in, and nothing is sent until you press Submit there. You need a free GitHub account. **Copy report** copies the same text, if you would rather post it somewhere else. If the report is long, Kotatsu copies the diagnostics to your clipboard and asks you to paste them into the issue.
+
+### On GitHub
 
 [Open an issue](https://github.com/lumenastrum/kotatsu-public/issues). A bug report is easiest to act on when it has:
 

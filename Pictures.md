@@ -12,7 +12,8 @@ public/kotatsu/pictures/surfaces.js (paintbrush titled Draw a picture, wand item
 public/kotatsu/pictures/commands.js and picture-model.js (/imagine, aliases, purpose words, quiet=true, caption line, PURPOSE_LABELS),
 public/kotatsu/pictures/k-pictures-settings.js and settings-model.js (Settings → Pictures: Where pictures are drawn, ComfyUI, OpenAI key, Gemini key, Address, Check, Sign-in, Setting up local pictures, Models, Recipes, Default recipe for each kind of picture, In the chat, privacy lines),
 public/kotatsu/pictures/writer.js, templates.js, look.js, contract.js (the prompt writer, portraits, card look),
-public/kotatsu/studio/k-card-studio.js and studio/manifest.js (Card data tab, Look group: Always include, Never include, Written as, Reference, Use card art, LoRAs),
+public/kotatsu/studio/k-card-studio.js and studio/manifest.js (superseded for v0.8: the Look group is now "How new pictures are drawn" in the looks chapter, Advanced view; Simple shows a summary and Edit the look; labels Always include, Never include, Written as, Reference, Use card art, LoRAs unchanged; see k-card-studio.js:1186-1330 in the private tree @ 6af318f73, re-check against the v0.8.0 mirror),
+public/kotatsu/pictures/k-picture-menu.js:276-277 (v0.8, private tree @ 6af318f73: Use as background),
 public/kotatsu/library/k-library.js (Edit card),
 public/kotatsu/whats-new/releases.js (the 0.6.0 cards that link here),
 src/endpoints/kotatsu/pictures/families.js, openai.js, gemini.js, store.js, index.js (model families and presets, download sources, key lanes, where files are saved), checked against the source tree only, not live on v0.7.0
@@ -78,6 +79,7 @@ Each picture has a small button over it, **Picture options**:
 - **Same seed, bigger**: draws the same seed through the model's bigger version. It only appears when there is one.
 - **Edit prompt**: opens the sheet titled **Edit and draw again**, filled with that picture's prompt, seed, model and LoRAs. The result joins the same message.
 - **Use as reference**: the next picture you draw uses this one as its reference.
+- **Use as background**: makes this picture the chat's background behind the characters in the [Sprite look](Sprites#a-background). A picture drawn as **The place** suits it best. The notice says where it shows when the Sprite look is not on.
 - **Delete this picture**: asks first, and **Also delete the file** is ticked by default. The message keeps its other pictures.
 
 **Set as portrait** is in the menu but switched off in this release.
@@ -139,7 +141,7 @@ To use your own, export a workflow from ComfyUI in API format and put the file i
 
 In the sheet, **LoRAs** lists the ones on the stack, each with a strength. Use **Add a LoRA…** to add more, up to eight. The list starts with LoRAs made for the model's family; **Show all** reveals the rest, and a LoRA made for another family is marked. A LoRA's trigger words go into the prompt on their own, and come out when you remove it.
 
-A card can carry its own LoRAs. Choose **Edit card** in the library, open the **Card data** tab and find the **Look** group:
+A card can carry its own LoRAs. Choose **Edit card** in the library and switch Card Studio to **Advanced**. In the looks chapter, named after the character (such as **How Hana looks**), find **How new pictures are drawn**. In the Simple view the chapter shows a one-line summary and an **Edit the look** button, which switches to Advanced for you.
 
 - **Always include**: tags put in front of every picture of this character.
 - **Never include**: tags for the negative prompt.
@@ -175,7 +177,7 @@ The prompt, which may quote the chat, and any reference picture are sent to Open
 - A picture is an ordinary chat message, so chats still open in stock SillyTavern and the pictures show in the gallery.
 - Portraits are kept out of the chat model's context. Other pictures are not: their caption line is how the chat model knows what was drawn.
 - In a [scene](Scenes), a picture comes from the narrator when one is seated.
-- Your ComfyUI also draws whole [sprite sets](Sprites#generate-a-set) for a card, in Card Studio's **Sprites** tab. A card's **Look** is where that starts too.
+- Your ComfyUI also draws whole [sprite sets](Sprites#generate-a-set) for a card, in Card Studio's looks chapter. A card's look (**How new pictures are drawn**) is where that starts too.
 - Pictures are part of Kotatsu's own layout. Under the classic layout, `/imagine` says so.
 - The old Image Generation extension is gone. Its ComfyUI address carries over once, and a card with no look yet gets its old character prompt as one.
 - The writer uses your connected chat model, so each draft is a small extra request on that model.

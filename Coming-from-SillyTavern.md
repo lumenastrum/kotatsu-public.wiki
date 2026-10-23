@@ -1,3 +1,4 @@
+<!-- v0.8 changes (private tree @ 6af318f73; re-check against kotatsu-public at v0.8.0): public/kotatsu/settings/registry-data.js:188-240 (ten tabs, Pictures was missing from this table since v0.6), :2653-2666 (Settings → System → Help → Send feedback), public/kotatsu/theme/wardrobe.js:45 (Sprites (visual novel)), public/kotatsu/library/k-library.js:383 (Edit card) -->
 <!-- sources (kotatsu-public @ 9b77b67, "Kotatsu v0.4.0"):
 README.md:28 (Kotatsu is a fork of SillyTavern, AGPL-3.0), README.md:33 (promise: presets, extensions, cards, themes, data folder carry over),
 README.md:104 (presets: sections, receipts, byte-for-byte load), README.md:106-112 (extension contract, stress test, fixes, still-open overlap, Chromium only),
@@ -55,13 +56,13 @@ The short version: the interface is new, and the engine underneath keeps SillyTa
 
 | In SillyTavern | In Kotatsu |
 |---|---|
-| A row of top-bar drawers | One settings window with tabs and search. The tabs are Connection, Personas, Appearance, Chat & Messages, Streaming & Input, World Info, Extensions, Scripting & Tools and System. Open it with the gear at the top right. |
-| A character list in a drawer | A cast library with posters, and a card studio for editing. |
+| A row of top-bar drawers | One settings window with tabs and search. The tabs are Connection, Personas, Appearance, Chat & Messages, Streaming & Input, World Info, Extensions, Pictures, Scripting & Tools and System. Open it with the gear at the top right. |
+| A character list in a drawer | A cast library with posters, and a [card studio](Card-Studio) that is a character page in chapters. |
 | A flat prompt list | A prompt list grouped into sections, in a right-hand rail. Toggles say what they do. |
 | Working out the prompt from your settings | A **receipt** for every reply: the exact prompt that went to the model. |
 | Checkpoints and the Timelines extension | A branch tree stored per character, and a branch map (`Ctrl+Shift+B`). Renaming a chat does not break its links. |
 | Themes as a blob of custom CSS | Theme packs: colors, fonts, layout and art as data, with no code inside. See [Themes](Themes). |
-| One message layout | Message looks: Card, Flat, Bubble, Script, Split bubbles, Portrait, Portrait column and Broadcast. |
+| One message layout | Message looks: Card, Flat, Bubble, Script, Split bubbles, Portrait, Portrait column, Broadcast and Sprites (visual novel). See [Themes](Themes#change-how-messages-look). |
 | A message-metrics extension | Token usage captured by Kotatsu itself and stored on the message, shown in an on-demand metrics bar. |
 | Webpack rebuilds the front end on every launch | The front-end bundle is prebuilt. |
 | Update with `git pull` or the launcher | An update pill in the top bar, and `Update.bat`. See [Installing Kotatsu](Installing-Kotatsu#updating). |
@@ -72,6 +73,7 @@ Kotatsu also adds things SillyTavern does not have:
 - A built-in bridge to your Claude subscription, and one to your ChatGPT Plus or Pro plan. See [The Claude bridge](https://github.com/lumenastrum/kotatsu-public#the-claude-bridge) and [The ChatGPT bridge](https://github.com/lumenastrum/kotatsu-public#the-chatgpt-bridge) in the README.
 - A phone mode with QR pairing. See [On your phone](https://github.com/lumenastrum/kotatsu-public#on-your-phone) in the README.
 - A built-in Browse Characters view for [Chub](https://chub.ai).
+- **Send feedback** in Settings → System, which opens a GitHub issue with your words already in it. See [Contributing](Contributing#report-a-bug-or-ask-for-something).
 
 ### Layout and shortcuts
 

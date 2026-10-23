@@ -10,12 +10,14 @@
 - [Scenes](Scenes)
 - [Pictures](Pictures)
 - [Sprites](Sprites)
+- [Card Studio](Card-Studio)
 
 **Looks**
 - [Themes](Themes)
 
 **Help**
 - [Glossary](Glossary)
+- [Release Notes](Release-Notes)
 
 **Project**
 - [Contributing](Contributing)

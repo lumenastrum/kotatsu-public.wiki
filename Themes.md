@@ -3,6 +3,7 @@ README.md:122-125 (themes are data, Blue Hour and Sparkle, message styles, readi
 public/themes/{blue-hour,sparkle,natsumikan,midnight-kissaten}/theme.json (the four packs on disk; ground colors: blue-hour #11131a blue-grey with accent #9aa4d2 lavender and rose #e2ae9f, at kotatsu-public @ 3f5bddf "Kotatsu v0.7.1", sparkle #150e1b, natsumikan #fbf3e3 cream, midnight-kissaten #120c09),
 docs/theme-authoring-guide.md:3-12 (a pack is a folder with theme.json, no code), :63-83 (theme:new, --name, --from, built-in ids), :87-99 (the four files theme:new writes), :145-163 (theme:check, pick under Settings -> Appearance -> Theme -> Theme pack, F5 loop), :189-192 (variants lock the reader's message look), :496-538 (theme:check words PASS/INFO/WARN/FAIL), :542-556 (share = zip, install = unzip into data/default-user/theme-packs, safe because data only, Import button is for old ST themes), :559-575 (Kissaten Showcase is an example, not in the list),
 docs/theme-authoring-guide.md:727-750 (when something goes wrong),
+kotatsu private source @ 6af318f73 (v0.8 draft, checked against the private tree because the v0.8 mirror is not cut yet; re-check every line against kotatsu-public at v0.8.0): public/themes/{blue-hour,sparkle,natsumikan,natsumikan-v2,natsumikan-v3,midnight-kissaten}/theme.json (six packs; names "Natsumikan" = natsumikan-v3, "Natsumikan Classic" = natsumikan, "Natsumikan Manga" = natsumikan-v2), default/content/settings.json (theme "pack:natsumikan-v3" on a fresh install), default/content/themes/Blue Hour (Native).json (the older default, still listed), public/kotatsu/theme/loader.js:286-303 (packs are appended after the older theme options), scripts/theme-new.mjs:247 and docs/theme-authoring-guide.md:82-83 (built-in ids),
 public/kotatsu/theme/wardrobe.js:31-61 (message looks: Card, Flat, Bubble, Script, Split bubbles, Portrait, Portrait column, Broadcast; nameplate Inline/Above; metadata Always/On hover/On click), :45 at kotatsu-public @ e64cc1c "Kotatsu v0.7.0" (the Sprites (visual novel) look),
 public/kotatsu/settings/registry-data.js:352-353 (Settings -> Appearance -> "Theme pack"), :461,479,495 (group "Wardrobe & Shell", "Messages" label at :459),
 default/content/themes/Blue Hour (Native).json and default/content/settings.json (fresh install starts on "Blue Hour (Native)"),
@@ -17,16 +18,20 @@ A Kotatsu theme is a folder of colors, fonts, layout choices and pictures. There
 
 Open **Settings** (the gear at the top right), then **Appearance**. In the **Theme** group, choose from **Theme pack**.
 
-Four packs come with Kotatsu:
+Six packs come with Kotatsu:
 
 | Pack | What it looks like |
 |---|---|
-| **Blue Hour** | The default. A quiet blue-grey room with a lavender accent and warm rose. |
+| **Natsumikan** | The default on a fresh install. Light. Warm cream glass with indigo ink, mikan orange for what matters and periwinkle for what you choose. |
+| **Blue Hour** | A quiet blue-grey room with a lavender accent and warm rose. |
 | **Sparkle** | Dark plum, re-tinted all the way through, including Kotatsu's own marks. Italics turn pink. |
-| **Natsumikan** | Light. A warm cream page with indigo text. |
+| **Natsumikan Classic** | The original Natsumikan. Light. A warm cream page with indigo text. |
+| **Natsumikan Manga** | Light, with a manga frame. A sunlit marigold page, indigo ink and mint at the edges. |
 | **Midnight Kissaten** | Dark coffee-shop brown, with warm cream text. |
 
-A fresh install starts on **Blue Hour (Native)**, which sits at the top of the list above the four packs. It is the default look saved in SillyTavern's older theme format. Choose the **Blue Hour** pack to use the pack version.
+A fresh install starts on **Natsumikan**. If you already use Kotatsu, you keep the theme you chose, and an update never changes it. The list also still holds **Blue Hour (Native)**, the earlier default saved in SillyTavern's older theme format, above the packs. Choose the **Blue Hour** pack to use the pack version.
+
+The Natsumikan packs were renamed in v0.8. What was called **Natsumikan V3** is now **Natsumikan**. The original is now **Natsumikan Classic**, and **Natsumikan V2** is now **Natsumikan Manga**. Only the names changed. If you had one of them picked, it is still picked.
 
 Your choice is remembered. Switching themes does not change your chats.
 
@@ -70,7 +75,7 @@ You need a terminal open in the Kotatsu folder and a text editor. On Windows, op
    npm run theme:new -- rainy-day --name "Rainy Day"
    ```
 
-   The folder appears at `data/default-user/theme-packs/rainy-day/`. Updates never touch it. To start from a theme you like instead, add `--from midnight-kissaten` (or any other pack's name).
+   The folder appears at `data/default-user/theme-packs/rainy-day/`. Updates never touch it. To start from a theme you like instead, add `--from midnight-kissaten` (or any other pack's id). The ids did not change with the names: `natsumikan` is Natsumikan Classic, `natsumikan-v2` is Natsumikan Manga and `natsumikan-v3` is Natsumikan.
 
 2. Open `theme.json` in the new folder and change two colors, `background` and `accent`. Colors are a `#` and six characters, such as `#1a1410`. The rest of the colors follow those two.
 

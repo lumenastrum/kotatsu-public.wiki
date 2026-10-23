@@ -1,4 +1,11 @@
-<!-- sources (kotatsu-public @ e64cc1c, "Kotatsu v0.7.0"):
+<!-- v0.8 additions. Sources are the private tree @ 6af318f73, because the v0.8 mirror is not cut yet. Re-check every line against kotatsu-public at v0.8.0 before publishing:
+public/kotatsu/sprites/k-sprite-stage.js:36 (THEATRE_QUERY "(max-width: 600px)"), sprites/theatre.js:72-111 (a tap turns the page; links, buttons, selections keep their taps), sprites/k-vn-history.js:83-94 (History / Scene chip, back to the scene on send and on chat change), css/sprites.css:2653 (the box is 26% of the visible height), css/sprites.css §8-9, shell/keyboard.js,
+public/kotatsu/sprites/k-backdrop-chip.js:132-165 (Background chip, panel, "Place" tag, Upload an image, No background, the empty-state sentence), sprites/backdrop.js, pictures/k-picture-menu.js:276-277 (Use as background),
+public/kotatsu/studio/manifest.js:155-265 (chapter titles), studio/k-card-studio.js:1172-1182 and 1623 (Simple strip and Advanced grid in the looks chapter), :1530-1555 (Sprite / Card art, feeling arrows, Fix holes), sprites/k-sprite-studio.js:48 (Bust / Full body), :610-620 (Add pictures…), :640-680 (strip: Draw the missing N…, Draw a new set…, Touch-up…, Add), :756-770 (grid: Generate…, Import a pack (.zip), Touch-up…, Touch-up bust…), :102 (a bust is not checked for side edges),
+src/endpoints/kotatsu/pictures/sprite-graphs.js (isFaceTag, lookForExpression, MOUTH_LABELS, defaultMask), sprite-runs.js (the neutral keeps the look as written; the cut protects the features mask), public/kotatsu/sprites/pixels/cut.js (keyCut protect), css/sprites.css (the shorter, eased fade at the foot of a figure),
+docs/vn-theatre-v0.md and docs/stage-backdrop-v0.md (design intent; not cited as a source of labels).
+-->
+<!-- sources (kotatsu-public @ e64cc1c, "Kotatsu v0.7.0"; the lines for the Sprites tab are superseded by the v0.8 block above):
 public/kotatsu/theme/wardrobe.js:45 (message look "Sprites (visual novel)"), public/kotatsu/settings/registry-data.js:467-479 (Settings → Appearance, group "Wardrobe & Shell", setting "Messages"),
 public/kotatsu/sprites/k-sprite-stage.js:32-35 (the look draws only in Kotatsu's own layout), :82 (the narrator is never on the stage), :205-209 (only characters with a set), :311-325 (the bench, labelled "Bench"), :172-200 and :228 (phone spotlight),
 public/kotatsu/sprites/stage-model.js:9-17 (Stage, Duet, Wings, home wings, seats move only when a reply has finished), :23 (no stage below a minimum wing width), :57-69 (bust vs full body, cropFor: a full body is shown knees up), :137-138 (stageMode), :142-158 (FRAMING_PINS, pickFraming: bust in Stage and Duet, full body in the Wings, else the set the card has),
@@ -52,9 +59,29 @@ Some themes pin a message look. While one does, you cannot choose Sprites (see [
 - **A scene with two characters** puts one on each side.
 - **A scene with three or more** fills both sides. Characters alternate sides in seating order, and nobody crosses the column. Each side has a front seat and a back seat. The rest wait on the **Bench**, as small faces in the top corner of their side.
 
-The character who is speaking stands in front on their side, lit and slightly raised. The others dim. When someone on the bench speaks, they take a seat once their reply has finished, and whoever on that side spoke least recently goes to the bench. Seats never move while a reply is being written.
+The character who is speaking stands in front on their side, lit and slightly raised. The others dim. When someone on the bench speaks, they take a seat once their reply has finished, and whoever on that side spoke least recently goes to the bench. Seats never move while a reply is being written. The bottom of a standing figure fades into the message box, with a short, soft fade so the legs stay solid.
 
 See [Scenes](Scenes) for setting up a scene and choosing who speaks.
+
+### Messages at rest
+
+In the Sprite look, a message at rest shows its name and its text and nothing else. Click or tap a message to bring up its date, number, the **…** and pencil buttons, the timer and token readouts and the cache bar. Click or tap again to tuck them away. Hovering with a mouse, or moving to a message with the keyboard, shows them too.
+
+### A background
+
+The stage can have a picture behind the characters. It shows only in the Sprite look. In every other look the page keeps the theme's calm backdrop, so the text stays clean. Kotatsu remembers the choice for each chat either way.
+
+To pick one, choose **Background** in the chat header, beside **Scene**. A panel opens with this chat's images and two buttons:
+
+- Choose one of the thumbnails. It shows the newest images from this chat. Pictures drawn as **The place** are tagged **Place**, and the current background is ringed.
+- **Upload an image** adds one of your own.
+- **No background** takes it away.
+
+To use a picture you drew, open its **Picture options** menu and choose **Use as background** (see [The picture menu](Pictures#the-picture-menu)). **The place** draws surroundings with nobody in them, which suits a stage best. The panel's empty state says the same.
+
+<!-- image: desk-stage-group.webp (alt: "The Sprite look with a background behind the cast"). Not uploaded to the public repo yet; once it is, embed it here with a raw.githubusercontent.com link, as Home does. -->
+
+The background is the chat's own background in SillyTavern's terms, so `/lockbg`, `/unlockbg` and `/bg` work on it, and stock SillyTavern shows it too.
 
 ### Faces that follow the story
 
@@ -71,45 +98,71 @@ Your own messages, narration and pictures light nobody.
 
 A full-body sprite is shown from the knees up, so everyone shares one floor line. A bust is shown whole. Kotatsu tells them apart by the picture itself: a figure that runs off the bottom of its canvas is a bust.
 
-When a card has both sets, the stage picks one per character: the bust in a one-on-one chat or a two-character scene, the full body when three or more fill the sides. To always show one, set **Framing on stage** in the [Sprites tab](#the-sprites-tab) to **Bust** or **Full body**. **Auto** lets the stage choose.
+When a card has both sets, the stage picks one per character: the bust in a one-on-one chat or a two-character scene, the full body when three or more fill the sides. To always show one, set **Framing on stage** in [Card Studio](#sprites-in-card-studio) to **Bust** or **Full body**. **Auto** lets the stage choose.
 
 ### On a phone
 
-When there is no room for a figure beside the column, the stage steps aside. On a phone, the speaker shows in a small card at the top of the chat, and in a scene the **On stage** strip shows the cast.
+On a phone, or any window 600 pixels wide or narrower, the Sprite look becomes a visual novel.
 
-## The Sprites tab
+- **The scene.** The chat's background fills the screen (see [A background](#a-background)), with one big figure in the middle. It is the character who is speaking, else whoever replied last, else the first in the scene, in the face that fits the latest message.
+- **The text box.** The latest message sits at the bottom, under its name tab. The box takes about a quarter of the screen, so the figure stays in view. A long message starts at its first sentence. When more waits below, the foot of the box fades and a small arrow shows.
+- **Turning the page.** Tap the text to move to the next part of the message. A line is never cut in half or skipped. On the last part, a tap shows the message's details instead. You can also scroll the box with a finger.
+- **The details.** Tap the name tab, on any part, to show the message's details: edit, copy and the cache readout. Links, buttons and a text selection keep their own taps.
+- **History.** The **History** chip in the chat header lets the whole transcript back over the scene, with the figure stepping back. The chip then says **Scene**. Choose it to put the transcript away. Sending a message or changing chats also returns to the scene.
+- **Switching backgrounds.** The **Background** chip is in the header too, as an icon on a phone.
 
-Each card has a **Sprites** tab in Card Studio. Choose **Edit card** in the library, then **Sprites**. The tab works on a card that already exists: a card you are still creating says "Once the card is created, its sprites can be added here."
+<!-- image: phone-vn-rin-page1.webp (alt: "The Sprite look on a phone: one figure, the chat's background and the latest message in a text box"), phone-vn-history.webp (alt: "History over the scene"). Not uploaded to the public repo yet. -->
 
-The tab shows:
+The faces beside each message and the speaker's small card are gone on a phone, because the figure is the face. A phone held sideways has room for the side stage, so landscape keeps the stage described above.
 
-- A line with what the card has: **Full body** and **Bust**, each with a count or "none".
-- One slot per expression. The main nine show by default; **Show all 28** shows every feeling, and **Show the main nine** goes back. An empty slot says what the stage shows instead, such as "Shows joy".
-- **Generate…**, **Add images…**, **Import a pack (.zip)** and **Touch-up…** (plus **Touch-up bust…** when the card has a bust set).
+On a desktop window too narrow for a figure beside the column, the stage steps aside. In a scene, the **On stage** strip shows the cast.
+
+## Sprites in Card Studio
+
+A card's sprites live in **Card Studio**. Choose **Edit card** (the pencil) on a card in the library. The third chapter is named after the character, such as **How Hana looks**. It holds the sprites, along with the card's picture look. Card Studio has a **Simple** and an **Advanced** view, switched at the top. See [Card Studio](Card-Studio) for the whole page.
+
+Sprites work on a card that already exists. A card you are still creating says that the character's faces can be added once the card is created.
+
+Both views show a **Bust** and a **Full body** switch, each with a count of the faces it holds.
+
+**Simple** is for looking and for filling gaps:
+
+- Large tiles, a few feelings at a time, the bust set first. Use the arrows to turn the page.
+- A row of chips for the main nine feelings. Choose a chip to jump to that feeling.
+- An empty tile says what the stage shows instead, such as "Shows joy for now", and has an **Add** button for one picture.
+- **Draw the missing 3…** (the number is how many of the main nine you lack), or **Draw a new set…** when none are missing. Both open [Generate a set](#generate-a-set).
+- **Add pictures…** takes several files at once.
+- **Touch-up…** opens [Touch-up](#touch-up), on the feeling you picked.
+
+**Advanced** shows all 28 feelings in a dense grid, with:
+
+- **Generate…**, **Add pictures…**, **Import a pack (.zip)** and **Touch-up…** (plus **Touch-up bust…** when the card has a bust set).
 - **Framing**, with a live preview.
+
+Next to the chapters, the card's hero shows the character. It has a **Sprite** and **Card art** switch, arrows to flip through the feelings, and **Fix holes**, which opens Touch-up on the sprite you are looking at.
 
 ### Bringing your own set
 
-- **Upload** on an empty slot, or **Replace** on a filled one, takes one PNG, WebP or GIF for that feeling. **Delete** removes it.
-- **Add images…** takes several files at once. A file named after a feeling goes to that slot: `joy.png` goes to joy. A file with any other name is skipped and listed, never guessed.
-- **Import a pack (.zip)** takes a ZIP of `<feeling>.png` files, SillyTavern's own pack format. A picture for a feeling the set already has replaces it.
+- **Upload** on an empty tile in Advanced, or **Replace** on a filled one, takes one PNG, WebP or GIF for that feeling. **Delete** removes it. In Simple, **Add** does the same for an empty tile.
+- **Add pictures…** takes several files at once. A file named after a feeling goes to that slot: `joy.png` goes to joy. A file with any other name is skipped and listed, never guessed.
+- **Import a pack (.zip)**, in Advanced, takes a ZIP of `<feeling>.png` files, SillyTavern's own pack format. A picture for a feeling the set already has replaces it.
 
-These go into the full-body folder, `characters\<name>\`. A bust set is made by [Generate a set](#generate-a-set).
+These go into the set you have on show: the full-body folder `characters\<name>\`, or the bust folder `characters\<name>\bust\`. [Generate a set](#generate-a-set) makes both at once.
 
 ### Pixel checks
 
-Kotatsu checks every sprite it shows in the tab and writes what it finds under the slot:
+Kotatsu checks every sprite it shows and writes what it finds under the tile (in Advanced, a warning mark you can hover):
 
 - **No transparent background: the stage will show a box.**
 - **Touches the top edge: hair or head may be cut.**
-- **Touches a side edge.**
+- **Touches a side edge.** A bust is not checked for this, because a bust's shoulders meet the sides on purpose.
 - **Small**, followed by its size: **may look soft on the stage**.
 
 A warning does not stop anything. It tells you where to look. [Touch-up](#touch-up) fixes leftover background.
 
 ### Framing
 
-Characters drawn by different hands rarely stand at the same size. **Framing** sets this character's place on the stage:
+Characters drawn by different hands rarely stand at the same size. **Framing** sets this character's place on the stage. It is in the Advanced view of Card Studio:
 
 - **Height on stage**: their size against the rest of the cast.
 - **Vertical position**: up or down on the stage.
@@ -123,7 +176,7 @@ The preview beside the knobs shows the figure the way the stage draws it, and a 
 
 Generate draws a whole set from one drawing: a neutral face and five feelings, each in both framings, cut out on a transparent background. Every picture is the same drawing with a new face painted in, so the outfit, hair and pose never drift between expressions.
 
-Choose **Generate…** in the Sprites tab. The **Generate sprites** sheet opens over Card Studio and walks through **Start**, **Masters**, **Masks**, **Expressions** and **Review**, with a **Face** step between Masters and Masks when it is needed.
+In Card Studio's [looks chapter](#sprites-in-card-studio), choose **Generate…** (Advanced) or **Draw the missing…** / **Draw a new set…** (Simple). The **Generate sprites** sheet opens over Card Studio and walks through **Start**, **Masters**, **Masks**, **Expressions** and **Review**, with a **Face** step between Masters and Masks when it is needed.
 
 ### What you need
 
@@ -146,6 +199,8 @@ The Anima models are released by CircleStone Labs for **non-commercial use** und
 
 1. Pick an **Engine**.
 2. Check **Who they are and what they wear**. It starts from the card's **Always include** tags. Write the character and their outfit as tags; the framing and background words are added for you. Changes here are for this set only; the card keeps its look.
+
+   You can give the character a resting face here, such as `grin, confident` for a cocky captain. Kotatsu keeps it on the master and on the **neutral** face only. For every other feeling it leaves those words out, so sadness does not come out as a smirk with one tear. Only whole face words are left out (smile, grin, smirk, frown, blush, a mood such as `smug`, and the like). Traits such as `fangs` or `tear-shaped earrings` stay.
 3. **Leave out** starts from the card's **Never include**. Anima turbo and Kroma ignore it.
 4. The card's **LoRAs** show as chips. Their trigger words go into every drawing. To change them, edit the card's look.
 5. Set **Masters to draw**, then choose **Draw masters**.
@@ -171,7 +226,7 @@ This step only appears when your ComfyUI has no face detector, or the detector c
 
 The bust shows with a coloured mask over the face. Anything painted is redrawn for each expression; the rest of the picture stays exactly as it is.
 
-- **Mask**: **Features** covers the eyes, brows and mouth, for most feelings. **Flush** adds the cheeks, for blushes and embarrassment.
+- **Mask**: **Features** covers the eyes, brows and mouth, for most feelings. **Flush** adds the cheeks, for blushes and embarrassment. When the look gives the character a resting face, sadness, anger and surprise start on **Flush** too, because the smaller mask tends to keep the resting mouth. You can change any of them.
 - **Tool**: **Brush** paints more of the mask, **Eraser** takes it away, and **Size** sets the brush. **Reset masks** goes back to the proposed ones.
 - **Mark**: click a mole, scar or tattoo to keep it pixel-exact on every expression. Click it again to remove it. **Clear marks** removes them all.
 - **Expressions**: joy, anger, surprise, embarrassment and sadness, each with a tick, a **mild** or **strong** choice, and its mask. Untick one to leave it out.
@@ -181,6 +236,8 @@ Choose **Paint the expressions**.
 ### Expressions and review
 
 The neutral face is painted first, then each feeling in turn, and each one appears as it finishes. **Cancel** stops the run.
+
+When a drawing is cut out, the eyes, brows and mouth are protected. A bright highlight in an iris that happens to match the background colour stays in the eye instead of being cut out as a hole.
 
 When all are done, **Review** shows both framings of every expression side by side, cut out on the stage colour. For any feeling except neutral:
 
@@ -201,7 +258,7 @@ After saving, **Touch-up full body…** and **Touch-up bust…** open [Touch-up]
 
 ## Touch-up
 
-Touch-up fixes what the background cut missed, by hand, across a whole set. Open it with **Touch-up…** (or **Touch-up bust…**) in the Sprites tab, or from Review after saving.
+Touch-up fixes what the background cut missed, by hand, across a whole set. Open it with **Touch-up…** (or **Touch-up bust…**) in the looks chapter of Card Studio, or from Review after saving. **Fix holes** on the card's hero opens it on one sprite.
 
 The sprites of the set are listed on the left. Touch-up edits PNG files; other images are listed as "Not editable here (not PNG)".
 
