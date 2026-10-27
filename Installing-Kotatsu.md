@@ -20,8 +20,9 @@ You do not need a Claude subscription to install or use Kotatsu. An API key, a C
 
 1. Download [`Install-Kotatsu.bat`](https://github.com/lumenastrum/kotatsu-public/releases/latest/download/Install-Kotatsu.bat) and double-click it. It is also attached to every [release](https://github.com/lumenastrum/kotatsu-public/releases/latest).
 2. The installer checks for Node.js 20 or newer and for git. If either is missing, it installs it for you. Kotatsu itself installs for your user only; if a missing program has to be installed first, Windows may ask for permission.
-3. It offers to connect a Claude Pro or Max plan and asks **Set up Claude Code now? [Y/N]**. This step is optional.
-   - Answer **Y** and it sets up [Claude Code](https://claude.ai/code) and signs it in. There is no API key to manage.
+3. It offers to connect a Claude Pro or Max plan and asks **Set up Claude Code now? [Y/N]**. This step is optional, and it needs a paid Claude account. No account, or not sure? Answer **N**.
+   - Answer **Y** and it sets up [Claude Code](https://claude.ai/code), then asks **Sign in now? [Y/N]**. **Y** opens a browser window to sign in; there is no API key to manage. **N** goes on without the Claude plan connection.
+   - Changed your mind while the browser is open? Close the browser tab, press Ctrl+C in the installer window, then answer **N** to "Terminate batch job". Kotatsu still installs.
    - Answer **N** and it skips Claude Code. The install finishes either way, and you can add Claude Code later.
 4. Kotatsu lands in `Documents\Kotatsu`. A shortcut appears on your Desktop. Your browser opens on the first start, and the welcome tour begins.
 

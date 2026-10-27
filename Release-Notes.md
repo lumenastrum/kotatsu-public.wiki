@@ -9,6 +9,11 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v0.8.1
+
+- Presets that mark their sections with empty, named prompts (Voyage Universal v6 does) get those sections in the preset dock instead of one long list.
+- The Windows installer asks **Sign in now?** before it opens the Claude sign-in, and Kotatsu installs fine without a Claude account. See [Installing Kotatsu](Installing-Kotatsu#windows).
+
 ## v0.8.0
 
 ### A new default look
