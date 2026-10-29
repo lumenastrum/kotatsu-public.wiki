@@ -9,6 +9,11 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v0.8.2
+
+- New sauces: **Sola V4 · Flame** and **Sola · Kindling V2** by Pyrxpia, regex included. Already playing with Sola V3? Your copy stays where it is.
+- The preset dock reads Sola V4's sections and its three-way pick in Core: Agency-Lite, Embellished User or Director Mode.
+
 ## v0.8.1
 
 - Presets that mark their sections with empty, named prompts (Voyage Universal v6 does) get those sections in the preset dock instead of one long list.
