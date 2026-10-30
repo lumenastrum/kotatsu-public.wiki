@@ -9,6 +9,12 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v0.8.3
+
+- On a phone, the message edit box works the way it should: tap it and the keyboard comes up with the cursor where you tapped, scrolling through the message keeps the keyboard up, and the editor opens on the end of the message instead of the top of the next one.
+- On Android, a tap in the message box puts the cursor where you tapped.
+- The **Latest** pill steps aside while you edit a message, and stays readable over the story in Natsumikan.
+
 ## v0.8.2
 
 - New sauces: **Sola V4 · Flame** and **Sola · Kindling V2** by Pyrxpia, regex included. Already playing with Sola V3? Your copy stays where it is.
