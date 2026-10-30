@@ -9,6 +9,12 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v0.8.4
+
+- In presets with named groups, like Kotatsu Nabe, you can drag a prompt into another group or onto a group’s header, and it stays there. What the preset dock shows is now the order prompts are sent in.
+- A prompt on the **Unlisted** shelf has a drag handle: drag it straight into the list, and it arrives switched off. **Append** no longer sends a new prompt ahead of everything else.
+- If a preset’s send order no longer matches its groups, the preset dock says so and offers **Match the list**.
+
 ## v0.8.3
 
 - On a phone, the message edit box works the way it should: tap it and the keyboard comes up with the cursor where you tapped, scrolling through the message keeps the keyboard up, and the editor opens on the end of the message instead of the top of the next one.
