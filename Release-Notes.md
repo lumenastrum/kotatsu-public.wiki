@@ -9,6 +9,17 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v0.8.5
+
+- New sauces: **Freaky Frankenstein 5.6** and **Freaky Frankenstein 6 Micro** by dptgreg, regex included. Already playing with 5.4? Your copy stays where it is.
+- Freaky Frankenstein 5.6 comes set up for Gemini, and the preset dock says what its author recommends for other models.
+- On the **Connection** tab, each big card folds to one line that says where it stands. Folded cards stay folded and sit below the open ones.
+- **Switch to** in the model menu lists what you actually use, newest first, and any provider with a key on file is on it.
+- Extensions with their own popups, like Guided Generations, no longer set off the “covering the page” warning.
+- **Keep it** and **Disable** now stick when an extension asks. **Settings → Extensions** lists your answers, with a switch and **Ask again**.
+- Guided Generations wears your theme.
+- Presets that write a fallback into a variable macro, like `{{getvar::name::None}}`, get the fallback instead of sending the macro to the model.
+
 ## v0.8.4
 
 - In presets with named groups, like Kotatsu Nabe, you can drag a prompt into another group or onto a group’s header, and it stays there. What the preset dock shows is now the order prompts are sent in.
