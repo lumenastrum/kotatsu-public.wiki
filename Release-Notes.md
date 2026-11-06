@@ -9,6 +9,19 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v0.9.0
+
+Personas get their own home. See [Personas](Personas).
+
+- **Your personas**: a shelf beside your cast in the library, with full pictures, a page for each persona, and one tap to wear it. **All personas…** under the persona chip opens it.
+- **The persona studio**: the persona you're wearing as a page. **What the model reads** shows your description with the macros filled in, and the top shows what it costs.
+- **Variants**: extra lines that fold into your persona only with certain characters, in certain chats, or when a card matches. Switch them from the persona chip; your description never changes.
+- Variants can live in groups, and in Advanced a joiner and a wrapper decide how they're put together.
+- Switching a variant on or off partway through a chat asks first, because your next reply then sends the whole chat to your provider fresh.
+- Duplicating a persona brings its variants along.
+- Replace a persona's picture and the new one shows everywhere straight away.
+- On a phone, the library shows two posters across, for your cast too.
+
 ## v0.8.5
 
 - New sauces: **Freaky Frankenstein 5.6** and **Freaky Frankenstein 6 Micro** by dptgreg, regex included. Already playing with 5.4? Your copy stays where it is.

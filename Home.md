@@ -35,6 +35,8 @@ You bring a model (Claude, ChatGPT, an API key, or something running on your own
 
 **Writing a character?** [Card Studio](Card-Studio) is a character page in chapters, with a Simple and an Advanced view.
 
+**Who are you in the story?** [Personas](Personas) keeps yours on a shelf, gives the one you wear a page, and lets it change a little with each character.
+
 **Want it to look different?** See [Themes](Themes).
 
 **Writing a theme or an extension?** Themes are data, with no code. Start with [Themes](Themes) and the [theme authoring guide](https://github.com/lumenastrum/kotatsu-public/blob/main/docs/theme-authoring-guide.md). For extensions, read the [extension contract](https://github.com/lumenastrum/kotatsu-public/blob/main/CONTRACT.md).
@@ -53,6 +55,7 @@ Pages in this wiki:
 - [Pictures](Pictures): drawing in the chat, your own ComfyUI, and drawing with an OpenAI or Gemini key.
 - [Sprites](Sprites): the Sprite look on the desktop and on a phone, a background, bringing or generating a sprite set, and Touch-up.
 - [Card Studio](Card-Studio): writing a character, chapter by chapter.
+- [Personas](Personas): your personas, the persona studio, and variants.
 - [Themes](Themes): pick, install, share and make a theme.
 - [Glossary](Glossary): short definitions of the words you will meet.
 - [Release Notes](Release-Notes): what changed in each version.

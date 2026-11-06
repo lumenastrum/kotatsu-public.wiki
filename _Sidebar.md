@@ -11,6 +11,7 @@
 - [Pictures](Pictures)
 - [Sprites](Sprites)
 - [Card Studio](Card-Studio)
+- [Personas](Personas)
 
 **Looks**
 - [Themes](Themes)
