@@ -9,6 +9,11 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v0.9.2
+
+- Lock your phone partway through a reply and the reply is still there when you come back, even if the connection dropped on the way.
+- Mikan-chan reacts to your notifications. **Notification size** in Settings → Appearance → Wardrobe & Shell sets how big they show up (90% by default).
+
 ## v0.9.1
 
 - The Docker image includes git now, so extensions installed there can check for updates and switch branches.
