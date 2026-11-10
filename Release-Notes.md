@@ -9,6 +9,14 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v0.9.3
+
+- MiniMax works again. MiniMax retired every M2 model, so Kotatsu now talks to **MiniMax M3** and **M3.1 Flash**. A saved M2 choice moves over to M3 on its own, and their thinking shows up in the reasoning block.
+- **Gemini 4 Carbon** joins the Gemini models.
+- **Claude Fable 5.2** joins the Claude models.
+- Typing a slash command on a phone no longer brings up a warning that an extension is covering the page.
+- The Android app is smaller: about 236 MB, down from 350 MB.
+
 ## v0.9.2
 
 - Lock your phone partway through a reply and the reply is still there when you come back, even if the connection dropped on the way.
