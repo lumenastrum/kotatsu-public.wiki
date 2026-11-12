@@ -9,6 +9,11 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v0.9.4
+
+- Prefer plain notifications? **Mikan-chan reacts to notifications** in Settings → Appearance → Wardrobe & Shell turns her panels off and brings the plain ones back. It is on by default.
+- Mikan-chan's notifications no longer show a pattern of little icons across them. Thanks to Targren, who found the cause and the fix ([#11](https://github.com/lumenastrum/kotatsu-public/issues/11)).
+
 ## v0.9.3
 
 - MiniMax works again. MiniMax retired every M2 model, so Kotatsu now talks to **MiniMax M3** and **M3.1 Flash**. A saved M2 choice moves over to M3 on its own, and their thinking shows up in the reasoning block.
