@@ -9,6 +9,11 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v0.9.5
+
+- **Gemini 4 Hydrogen** joins the Gemini models.
+- In Settings → Appearance, **Notification size** sits on one line and says its name once.
+
 ## v0.9.4
 
 - Prefer plain notifications? **Mikan-chan reacts to notifications** in Settings → Appearance → Wardrobe & Shell turns her panels off and brings the plain ones back. It is on by default.
