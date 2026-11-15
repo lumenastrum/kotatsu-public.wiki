@@ -9,6 +9,10 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v0.9.6
+
+- On the **Android app**, the backup and every export now save. Android asks where the file should go, and you pick the folder. Before this the buttons did nothing there. Thanks to Lazard96, who reported it ([#12](https://github.com/lumenastrum/kotatsu-public/issues/12)).
+
 ## v0.9.5
 
 - **Gemini 4 Hydrogen** joins the Gemini models.

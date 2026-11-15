@@ -80,7 +80,7 @@ Kotatsu runs on Android 9 or newer (64-bit phones) as an app. The whole of Kotat
 
 **Updating.** Download the new `Kotatsu-Android.apk` from the latest release and open it. It installs over the one you have, and your characters and chats stay.
 
-**Where your data lives.** Inside the app's own storage on the phone. Uninstalling the app deletes it, so export what you want to keep first.
+**Where your data lives.** Inside the app's own storage on the phone. Uninstalling the app deletes it, so export what you want to keep first. From v0.9.6 the backup and every export open Android's own save screen, where you choose the folder.
 
 ## macOS and Linux
 
