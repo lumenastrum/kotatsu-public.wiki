@@ -9,6 +9,18 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v1.0.0
+
+The 1.0 release: **Wrapped**, and pictures that feel finished.
+
+- **[Wrapped](Wrapped)** turns a day, a week or a month into cards you can save or copy: replies read, swipes, hours at the table, your cast, your models and presets, a calendar of the days you played, a report card for your top model, a face-off between your top models, and the phrases spotted. Open it from the library. It reads the chats already in Kotatsu and sends nothing anywhere.
+- Every reply now remembers the preset it was written under, so Wrapped can tell your presets apart. Replies from before 1.0 don't know theirs.
+- Wrapped counts the story, not the trackers some presets write after it: a Sola or Freaky Frankenstein HUD doesn't count as words.
+- **[The picture sheet](Pictures#the-sheet)** starts with what to draw, as tiles (this moment, the character, you, the place, or anything), and sizes are shapes you can see.
+- **[A drawn picture](Pictures#the-picture-menu)** sits bigger in the chat with a bar to draw it again or edit its prompt, and its menu opens on the model, size and seed it was drawn with. Click the seed to copy it.
+- While a picture draws, its frame already has the picture's shape, so the chat doesn't jump when it lands.
+- Kotatsu keeps the cost OpenRouter reports for each reply. Nothing shows it yet.
+
 ## v0.9.6
 
 - On the **Android app**, the backup and every export now save. Android asks where the file should go, and you pick the folder. Before this the buttons did nothing there. Thanks to Lazard96, who reported it ([#12](https://github.com/lumenastrum/kotatsu-public/issues/12)).

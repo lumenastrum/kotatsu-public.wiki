@@ -12,6 +12,7 @@
 - [Sprites](Sprites)
 - [Card Studio](Card-Studio)
 - [Personas](Personas)
+- [Wrapped](Wrapped)
 
 **Looks**
 - [Themes](Themes)

@@ -44,8 +44,8 @@ The sheet works in two steps, shown under its title: **Set up**, then **Write an
 
 **Step 1, Set up**
 
-1. Pick what to draw. **This moment** draws the message you came from, or the last one. The second chip carries the character's name and draws them on their own. **Me** draws your persona. **The place** draws the surroundings with nobody in them. **Free** is a prompt you write yourself.
-2. Pick how to draw it: the model, pipeline and preset (see [Picking a model in the sheet](#picking-a-model-in-the-sheet)), any **LoRAs**, the **Size**, and on ComfyUI the **Seed**: **Random** or **Pinned**. A pinned seed shows its number, and the dice button rolls a new one.
+1. Pick what to draw from the five tiles. **This moment** draws the message you came from, or the last one, and the sheet quotes that message so you can see what the scene will be written from. The second tile wears the character's card art and carries their name; it draws them on their own. **Me** wears your persona's picture and draws you. **The place** draws the surroundings with nobody in them. **Free** is a prompt you write yourself.
+2. Pick how to draw it: the model, pipeline and preset (see [Picking a model in the sheet](#picking-a-model-in-the-sheet)), any **LoRAs**, the **Size**, and on ComfyUI the **Seed**: **Random** or **Pinned**. Sizes are a row of shapes, each drawn in its own proportion and named (**Square**, **Portrait**, **Landscape**, **Tall**, **Wide**) with its pixel size under it. A pinned seed shows its number, and the dice button rolls a new one.
 3. Choose **Write scene**. The writer drafts the prompt once, with your connected chat model, in the style the chosen pipeline reads (tags or plain description).
 
 **Step 2, Write and draw**
@@ -63,7 +63,7 @@ If the writer cannot draft (no model connected, a sign-in that was refused, or a
 
 ### While it draws
 
-A tile appears at the end of the chat with a ring, a line such as "Drawing this moment", and a status: "Sending to the picture server…", "In the queue, 2 ahead", then "Step 12 of 30". Mikan-chan paints at her easel while you wait. She follows the step count, and when the picture arrives she paints the rest of the canvas before the tile leaves. On a lane that reports no step count she keeps to her palette until then.
+A tile appears at the end of the chat, already in the shape of the picture to come (so the chat does not jump when it lands), with a ring, a line such as "Drawing this moment", and a status: "Sending to the picture server…", "In the queue, 2 ahead", then "Step 12 of 30". Mikan-chan paints at her easel while you wait. She follows the step count, and when the picture arrives she paints the rest of the canvas before the tile leaves. On a lane that reports no step count she keeps to her palette until then.
 
 To see the model's own preview frames instead, switch on **Show the model's live preview while drawing** in Settings → Pictures, under **In the chat**. If a theme hides the mascot, the tile shows the preview too. Kotatsu asks ComfyUI for those frames only when the tile will show them, so a stock ComfyUI sends them without any change on your side.
 
@@ -73,7 +73,7 @@ You can leave the chat while a picture draws. If it finishes elsewhere, it is sa
 
 ### The picture menu
 
-Each picture has a small button over it, **Picture options**:
+A picture Pictures drew sits a little taller in the chat, rounded and lifted, with a bar along its bottom: **Draw it again**, **Edit prompt**, and **Picture options** for everything else. The menu opens on what the picture was drawn with: the model, the size and the seed. Click the seed to copy it. Under that:
 
 - **Again**: draws the same prompt with a new seed. The new picture joins the message, and the gallery arrows walk between them.
 - **Same seed, bigger**: draws the same seed through the model's bigger version. It only appears when there is one.
