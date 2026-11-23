@@ -9,6 +9,10 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v1.0.2
+
+- **On phones**, opening a chat from the welcome screen no longer pops up that chat's last reply. Thanks to Targren for spotting it.
+
 ## v1.0.1
 
 - **Tap the model icon** on a reply to see the model, the API and the preset that wrote it. Replies from before 1.0 say the preset wasn't recorded. Thanks to Targren, who asked where to find it.
