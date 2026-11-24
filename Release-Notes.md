@@ -9,6 +9,10 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v1.0.3
+
+- New sauces: **Sola V5 · Flame** and **Sola · Kindling V3** by Pyrxpia, regex included. Already playing with Sola V4? Your copy stays where it is. The preset dock reads V5's new picks as they are: eight Sola minds, Length and Model Patches.
+
 ## v1.0.2
 
 - **On phones**, opening a chat from the welcome screen no longer pops up that chat's last reply. Thanks to Targren for spotting it.
