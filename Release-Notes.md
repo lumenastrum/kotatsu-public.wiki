@@ -9,6 +9,10 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v1.0.5
+
+- **Chats in other languages** can get faces in the Sprite look. In Settings → Extensions, under Character Expressions, tick **Translate text to English before classification**. Kotatsu then reads each reply through Chat Translation before it picks a face. It is off until you tick it, because it sends the few lines it reads from each reply to the translation provider you picked. See [Faces that follow the story](Sprites#faces-that-follow-the-story). Thanks to her21105 for the idea.
+
 ## v1.0.4
 
 - **In the Sprite look**, a long reply that starts angry and ends on a quiet line no longer leaves the character on Neutral. When the ending of a long reply is unclear, Kotatsu now reads how it starts too. See [Faces that follow the story](Sprites#faces-that-follow-the-story).
