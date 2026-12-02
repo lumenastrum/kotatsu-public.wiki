@@ -91,6 +91,10 @@ When a character's reply has finished, Kotatsu reads it and picks a feeling for 
 - Only characters with a sprite set are read. Without sprites, nothing is classified.
 - The first time it is needed, the classifier downloads its model. Offline and without the model, messages stay unlabelled and the card's art shows.
 - A set that grows later improves old messages too, without reading them again.
+- The face comes from how the reply ends, since that is where the character is now. In a long reply whose ending is unclear, Kotatsu also reads how it starts and uses the clearer of the two: a reply that opens furious and closes on a calm line of narration shows anger.
+- When the classifier is not sure, the face rests on **neutral**.
+- The classifier understands English. In other languages it is rarely sure, so the face mostly stays on neutral.
+- SillyTavern's own **Character Expressions** extension is not needed for any of this and can stay off. If it is on, its sprite is hidden while the Sprite look is active, so there is one figure on screen; in the other looks it shows as it does in SillyTavern.
 
 Your own messages, narration and pictures light nobody.
 

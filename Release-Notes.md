@@ -9,6 +9,11 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v1.0.4
+
+- **In the Sprite look**, a long reply that starts angry and ends on a quiet line no longer leaves the character on Neutral. When the ending of a long reply is unclear, Kotatsu now reads how it starts too. See [Faces that follow the story](Sprites#faces-that-follow-the-story).
+- With SillyTavern's **Character Expressions** switched on, an extra sprite no longer shows behind the stage. The Sprite look draws the character by itself and does not need that extension. Thanks to her21105 for the report.
+
 ## v1.0.3
 
 - New sauces: **Sola V5 · Flame** and **Sola · Kindling V3** by Pyrxpia, regex included. Already playing with Sola V4? Your copy stays where it is. The preset dock reads V5's new picks as they are: eight Sola minds, Length and Model Patches.
