@@ -9,6 +9,10 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v1.0.6
+
+- New sauces: **Sola V5.1 · Flame** and **Sola · Kindling V3.1** by Pyrxpia, regex included. Both bring a **Narration Style Guard**, off until you turn it on in the preset dock: it keeps the card's story and voices while Sola's prose style leads the narration. Flame also adds **Easel: Open World**, off by default, so the world keeps moving when you pass on a hook. Already playing with Sola V5? Your copy stays where it is.
+
 ## v1.0.5
 
 - **Chats in other languages** can get faces in the Sprite look. In Settings → Extensions, under Character Expressions, tick **Translate text to English before classification**. Kotatsu then reads each reply through Chat Translation before it picks a face. It is off until you tick it, because it sends the few lines it reads from each reply to the translation provider you picked. See [Faces that follow the story](Sprites#faces-that-follow-the-story). Thanks to her21105 for the idea.
