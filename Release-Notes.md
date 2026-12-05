@@ -9,6 +9,10 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v1.0.7
+
+- **Sola V5.1 · Flame** ships Pyrxpia’s patched file: its Oath block checks your persona and your card by name. New installs get it. A copy you already have stays as it is.
+
 ## v1.0.6
 
 - New sauces: **Sola V5.1 · Flame** and **Sola · Kindling V3.1** by Pyrxpia, regex included. Both bring a **Narration Style Guard**, off until you turn it on in the preset dock: it keeps the card's story and voices while Sola's prose style leads the narration. Flame also adds **Easel: Open World**, off by default, so the world keeps moving when you pass on a hook. Already playing with Sola V5? Your copy stays where it is.
