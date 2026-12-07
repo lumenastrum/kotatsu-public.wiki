@@ -9,6 +9,10 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v1.0.8
+
+- **Chat Translation leaves preset blocks whole.** With Chat Translation on, the blocks your preset draws keep their folded cards: Sola’s Easel, the Feeling Engine, Frankenstein’s Internal States. Tags, code, macros and pictures stay out of the translator, and only the story around them is translated, so the text inside a block stays in the language the model wrote it in. Long replies keep their paragraph breaks too. Thanks to Lore-Searcher for the report.
+
 ## v1.0.7
 
 - **Sola V5.1 · Flame** ships Pyrxpia’s patched file: its Oath block checks your persona and your card by name. New installs get it. A copy you already have stays as it is.
