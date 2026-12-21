@@ -9,6 +9,19 @@ What changed in each version of Kotatsu, in plain words. Update from the pill in
 
 The full list of releases is on [GitHub](https://github.com/lumenastrum/kotatsu-public/releases).
 
+## v1.1.0
+
+- **Folders for your chats.** In the chat list, open **Folders** and choose **New folder**. Name it and tick the chats that belong there; their branches come along. The pencil beside a folder edits it, and **Remove folder** keeps every chat. Each character and scene has its own folders, and chat names never change. Chats you leave out still group themselves by name: “Trip - Day 1” and “Trip - Day 2” make **Trip**.
+- **Branches open in the list.** Click the branch count on a chat to see its branches, each with its last line, without leaving the chat you’re in. A branch you give a name of its own becomes a chat of its own.
+- **New Claude models:** Opus 5.6, Sonnet 5.6 and Haiku 5.5, with an API key or through Claude Code.
+- **More new models:** Gemini Helium, GPT-6.1 Sol and Terra, GPT-6.2 Sol and Astra, GPT-6.3 Astra, GLM-5.4, MiniMax M4 and M4 Highspeed. MiMo 2.5 and 2.5 Pro leave the menu, because Xiaomi retired them.
+- **GPT-6 models** no longer refuse a message because of stop strings, penalties or Maximum reasoning effort.
+- **MiniMax** reaches its full one million tokens of context, and you can show it pictures. **DeepSeek Flash** sees pictures too.
+- **Signed out of Claude Code?** Kotatsu says so and shows you how to sign in, before you send a message.
+- **Settings search** shows every match it counts, including the ones that wait for another switch. While settings are open, notifications stay clear of the search field and the close button.
+- **Safer chats:** a chat that fails to load is never saved over, and Continue keeps the edits you made to the last message.
+- Security and reliability fixes from SillyTavern, including one for crafted file names that could delete chats.
+
 ## v1.0.8
 
 - **Chat Translation leaves preset blocks whole.** With Chat Translation on, the blocks your preset draws keep their folded cards: Sola’s Easel, the Feeling Engine, Frankenstein’s Internal States. Tags, code, macros and pictures stay out of the translator, and only the story around them is translated, so the text inside a block stays in the language the model wrote it in. Long replies keep their paragraph breaks too. Thanks to Lore-Searcher for the report.
